@@ -1,0 +1,64 @@
+AMBIENTE LOCAL PARA HOMOLOGAÇÃO SSP
+
+Na raiz do repositório:
+python -B automation_server/automations/ssp_sp/local/prepare_base.py
+docker compose -f automation_server/automations/ssp_sp/local/compose.yml up -d --build --wait
+
+Painel: http://localhost:8084
+URL padrão configurada em automation_server/.env: AUTOMATION_PUBLIC_ORIGIN=http://localhost:8084
+O Compose lê essa variável do env_file, sem sobrescrever a URL. Não usar parâmetros
+de atualização na URL de acesso; somente o CSS recebe versão pelo conteúdo.
+Disparo manual: http://localhost:8084/runs
+Cadastro SSP: http://localhost:8084/recipients?job_id=ssp_sp
+API/health: http://localhost:8010/health
+
+Login original: http://localhost:8084/login
+O acesso exige autenticação e preserva os perfis e permissões da main.
+As credenciais de primeiro acesso ao banco local ficam em .auth.env, ignorado
+pelo Git e pelo build. O seed original nunca redefine a senha de usuário existente.
+As portas são publicadas somente em 127.0.0.1. O banco e os logs usam volumes próprios do projeto prompta-ssp-local.
+As credenciais já existentes em automation_server/.env são injetadas em runtime;
+esse arquivo não é incorporado à imagem do dashboard.
+
+prepare_base.py recupera app, core, templates e static do mesmo commit main que
+originou o módulo SSP. Os arquivos são materializados em .base/ (não versionado)
+e seus hashes são registrados no manifesto. A imagem sobrepõe essa base original,
+preservando login, sessões, usuários, permissões e catálogo SSP. Os arquivos
+compartilhados do checkout development não são modificados.
+Somente o startup é adaptado para não iniciar o agendador. A subida dos contêineres
+não dispara automações ou e-mails. O segredo de sessão persiste no volume runtime.
+
+Antes de clicar em Executar Agora, confira/cadastre seu destinatário na aba
+Cadastro para SSP-SP. A aplicação autenticada exige destinatário cadastrado.
+O envio real só ocorre quando o usuário dispara manualmente o fluxo
+e toda a análise editorial é concluída e validada.
+
+Esta imagem instala as dependências Python compartilhadas e atende ao fluxo SSP.
+Não instala os modelos NLP nem os navegadores usados por outros diários.
+
+Parar mantendo banco e logs:
+docker compose -f automation_server/automations/ssp_sp/local/compose.yml stop
+
+Downloads SSP: um PDF por vez, três rodadas de duas tentativas por pendente
+(até seis no total), com espera de 30s/60s entre rodadas. Cadernos concluídos
+não voltam às rodadas seguintes. Timeout de conexão de 20s e leitura de 180s.
+A API ignora Range; cada tentativa de um PDF interrompido reinicia esse arquivo.
+Arquivos .part só viram .pdf após validar tamanho, cabeçalho, EOF e abertura
+sem reparos pelo PyMuPDF. Falhas bloqueiam o relatório e o envio.
+SSP_DOWNLOAD_DIR aponta para /app/runtime/ssp_sp/downloads no volume runtime
+existente, preservando downloads após recriar o container. Fora deste Compose,
+o padrão continua diarios_do_dia. Nenhuma credencial ou agenda foi alterada.
+O cache dura uma hora desde a conclusão, sem renovar a validade ao reutilizar.
+É limitado a URLs oficiais de edição com UUID, consultadas novamente no catálogo
+a cada execução. Exige manifesto da origem, tamanho, SHA-256 e PDF íntegro;
+arquivo anterior sem manifesto não é aceito como download concluído.
+Se o identificador da edição mudar, o arquivo expirar ou seu conteúdo for alterado,
+o download é refeito. O TTL limita a janela de reutilização caso o servidor troque
+o conteúdo mantendo o mesmo identificador; não há ETag comprovado nessa origem.
+Para forçar download fresco no ambiente de teste, use uma pasta nova.
+tests/verificar_pdfs_reais.py aceita --simular-queda --testar-cache para injetar
+duas interrupções em Gestão, recuperar a coleção e comprovar replay sem rede.
+O teste tests/verificar_pdfs_reais.py baixa e extrai PDFs sem IA/SMTP.
+O teste tests/verificar_fluxo_real_sem_envio.py usa esses PDFs e Gemini real,
+mas substitui SMTP por captura local de MIME (nenhum e-mail enviado).
+As evidências ficam em tests/evidencias/, fora do Git e da imagem Docker.

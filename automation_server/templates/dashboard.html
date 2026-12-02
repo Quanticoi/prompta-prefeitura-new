@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="stats-grid">
+  <div class="card stat-card">
+    <p class="metric-label">Execucoes registradas</p>
+    <p class="metric-value">{{ total_runs }}</p>
+    <p class="metric-hint">Ultimas 30 no painel</p>
+  </div>
+  <div class="card stat-card success">
+    <p class="metric-label">Agendamentos ativos</p>
+    <p class="metric-value">{{ enabled_jobs }}</p>
+    <p class="metric-hint">{{ scheduled_next }} com proximo slot definido</p>
+  </div>
+  <div class="card stat-card fail">
+    <p class="metric-label">Falhas recentes</p>
+    <p class="metric-value">{{ failed_count }}</p>
+    <p class="metric-hint">{{ success_count }} com sucesso no recorte</p>
+  </div>
+</div>
+
+<h2>Status das Automacoes</h2>
+<div class="job-grid">
+  {% for job in jobs_overview %}
+  <div class="card job-card dashboard-job-card {{ job.operational_status }}">
+    <div class="job-card-head">
+      <h3>{{ job.name }}</h3>
+      <span class="chip {{ 'ok' if job.operational_status == 'ok' else 'bad' if job.operational_status == 'attention' else 'neutral' }}">
+        {{ 'OK' if job.operational_status == 'ok' else 'Falha' if job.operational_status == 'attention' else 'Aguardando' if job.operational_status == 'idle' else 'Off' }}
+      </span>
+    </div>
+    <p class="job-summary">{{ job.operational_label }}</p>
+    <div class="job-meta-row">
+      <div class="job-meta-line">
+        <span class="label">Agenda</span>
+        <span class="job-meta-value {{ 'status-text-ok' if job.is_enabled else 'status-text-bad' }}">{{ 'Ligada' if job.is_enabled else 'Desligada' }}</span>
+      </div>
+      <div class="job-meta-line">
+        <span class="label">Proximo</span>
+        <span class="job-meta-value">{{ job.next_run_fmt }}</span>
+      </div>
+      {% if job.latest_run %}
+      <div class="job-meta-line">
+        <span class="label">Email</span>
+        <span class="chip {{ 'ok' if job.latest_run.email_status == 'sucesso' else 'bad' if job.latest_run.email_status == 'falha' else 'neutral' }}" style="font-size:10px;">{{ job.latest_run.email_status or '-' }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% if job.latest_run %}
+    <a href="/runs/{{ job.latest_run.id }}" class="job-run-link">Ver ultima execucao &rarr;</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:28px; margin-bottom:14px;">
+  <h2 style="margin:0;">Ultimas execucoes</h2>
+  <a href="/runs" style="font-size:13px; color:var(--accent); text-decoration:none; font-weight:600;">Ver todas &rarr;</a>
+</div>
+<table class="table-modern">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Automacao</th>
+      <th>Trigger</th>
+      <th>Status</th>
+      <th>Email</th>
+      <th>Inicio</th>
+      <th>Fim</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for run in runs %}
+    <tr>
+      <td><a href="/runs/{{ run.id }}">#{{ run.id }}</a></td>
+      <td>{{ run.job_id }}</td>
+      <td><span class="chip neutral">{{ run.trigger_type }}</span></td>
+      <td>
+        <span class="chip {{ 'ok' if run.status == 'success' else 'bad' if run.status == 'failed' else 'running' }}">
+          {{ 'Sucesso' if run.status == 'success' else 'Falha' if run.status == 'failed' else run.status }}
+        </span>
+      </td>
+      <td>
+        <span class="chip {{ 'ok' if run.email_status == 'sucesso' else 'bad' if run.email_status == 'falha' else 'neutral' }}">
+          {{ run.email_status or '-' }}
+        </span>
+      </td>
+      <td>{{ run.started_at_fmt }}</td>
+      <td>{{ run.ended_at_fmt }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

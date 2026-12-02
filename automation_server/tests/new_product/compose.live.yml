@@ -1,0 +1,36 @@
+services:
+  delivery:
+    environment:
+      PRODUCT_RUN_MODE: homologacao
+      PRODUCT_SMTP_HOST: capture
+      PRODUCT_SMTP_PORT: 1025
+      PRODUCT_SMTP_USER: ""
+      PRODUCT_SMTP_PASSWORD: ""
+  source:
+    volumes:
+      - ../src/prompta:/app/src/prompta:ro
+      - ../automations/saquarema/parser_atos.py:/app/automations/saquarema/parser_atos.py:ro
+      - ../automations/governo_rj/parser_atos.py:/app/automations/governo_rj/parser_atos.py:ro
+  api:
+    environment:
+      PRODUCT_RUN_MODE: homologacao
+    volumes: ["../tests/new_product:/test:ro","../src/prompta:/app/src/prompta:ro","../core:/app/core:ro"]
+  editorial:
+    environment:
+      PRODUCT_RUN_MODE: homologacao
+    volumes: ["../src/prompta:/app/src/prompta:ro"]
+  migrate:
+    volumes: ["../src/prompta:/app/src/prompta:ro","../core:/app/core:ro"]
+  schedule:
+    environment:
+      PRODUCT_RUN_MODE: homologacao
+networks:
+  catalog:
+    ipam:
+      config:
+        - subnet: ${PRODUCT_LIVE_CATALOG_SUBNET:-10.253.99.0/28}
+  default:
+    ipam:
+      config:
+        - subnet: ${PRODUCT_LIVE_SUBNET:-10.253.97.0/24}
+

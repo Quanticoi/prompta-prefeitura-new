@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card section-header-card" style="margin-bottom:20px;">
+  <div>
+    <h2 class="section-title">Cadastro de Destinatários</h2>
+    <p class="section-subtitle">Gerencie quem recebe os e-mails de cada automação. Os scripts usam esta lista automaticamente se houver destinatários cadastrados aqui, senão usam a lista padrão do código.</p>
+  </div>
+  <button type="button" class="secondary-btn" data-open-modal="modal-add" style="flex-shrink:0;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Adicionar
+  </button>
+</div>
+
+<!-- Filtro por automação -->
+<div class="card" style="margin-bottom:16px; padding:14px 18px;">
+  <form method="get" action="/recipients" class="inline-form" style="gap:10px;">
+    <label style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); display:flex; flex-direction:column; gap:6px;">
+      Filtrar por automação
+      <select name="job_id" onchange="this.form.submit()" style="min-width:260px;">
+        <option value="">Todas as automações</option>
+        {% for job in jobs %}
+        <option value="{{ job.job_id }}" {{ 'selected' if selected_job == job.job_id else '' }}>{{ job.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if selected_job %}
+    <div style="display:flex; align-items:flex-end;">
+      <a href="/recipients" class="action-link">Limpar filtro</a>
+    </div>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Tabela de destinatários -->
+{% if recipients %}
+<table class="table-modern">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>E-mail</th>
+      <th>Área</th>
+      <th>Automação</th>
+      <th>Lista</th>
+      <th>Cadastrado em</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in recipients %}
+    <tr>
+      <td style="font-weight:600;">{{ r.name }}</td>
+      <td style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ r.email }}</td>
+      <td style="color:var(--ink-soft);">{{ r.area or '—' }}</td>
+      <td>
+        <span class="chip neutral" style="font-size:10px;">{{ r.job_id }}</span>
+      </td>
+      <td>
+        <span class="chip {{ 'ok' if r.list_number == 1 else 'neutral' }}" style="font-size:10px;">
+          Lista {{ r.list_number }}
+        </span>
+      </td>
+      <td style="font-size:12px; color:var(--ink-muted);">{{ r.created_at_fmt }}</td>
+      <td>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="edit-btn"
+            style="font-size:12px; min-height:28px; padding:4px 10px;"
+            data-open-modal="modal-edit-{{ r.id }}"
+          >Editar</button>
+          <form method="post" action="/recipients/delete" style="margin:0;"
+            onsubmit="return confirm('Remover {{ r.name }} da lista?');">
+            <input type="hidden" name="recipient_id" value="{{ r.id }}" />
+            <input type="hidden" name="job_id" value="{{ selected_job }}" />
+            <button type="submit" class="warn" style="font-size:12px; min-height:28px; padding:4px 10px;">Remover</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% else %}
+<div class="card" style="padding:40px; text-align:center; color:var(--ink-muted);">
+  <p style="font-size:15px; margin:0 0 8px; font-weight:600;">Nenhum destinatário cadastrado{% if selected_job %} para esta automação{% endif %}.</p>
+  <p style="font-size:13px; margin:0;">Use o botão "Adicionar" para cadastrar o primeiro.</p>
+</div>
+{% endif %}
+
+<!-- MODAL: Adicionar -->
+<div class="modal-overlay" id="modal-add" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal="modal-add"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>Novo Destinatário</h3>
+        <p>Preencha os dados do destinatário e selecione a automação.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="modal-add">&#x2715;</button>
+    </div>
+    <form method="post" action="/recipients/add">
+      <div class="schedule-form">
+        <label>
+          Nome completo
+          <input type="text" name="name" placeholder="Ex: Rui Lima" required />
+        </label>
+        <label>
+          E-mail
+          <input type="text" name="email" placeholder="email@empresa.com.br" required />
+        </label>
+        <label>
+          Área / Cargo
+          <input type="text" name="area" placeholder="Ex: Inteligência Política" />
+          <span class="field-help">Opcional. Ajuda a identificar o perfil.</span>
+        </label>
+        <label>
+          Automação
+          <select name="job_id" required>
+            <option value="">Selecione...</option>
+            {% for job in jobs %}
+            <option value="{{ job.job_id }}" {{ 'selected' if selected_job == job.job_id else '' }}>{{ job.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Lista de envio
+          <select name="list_number">
+            <option value="1">Lista 1 (principal)</option>
+            <option value="2">Lista 2 (secundária)</option>
+          </select>
+          <span class="field-help">Alguns scripts disparam para múltiplas listas separadas.</span>
+        </label>
+        <div class="schedule-actions">
+          <button type="button" class="action-link" data-close-modal="modal-add" style="border:1px solid var(--line);">Cancelar</button>
+          <button type="submit">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAIs: Editar (um por destinatário) -->
+{% for r in recipients %}
+<div class="modal-overlay" id="modal-edit-{{ r.id }}" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal="modal-edit-{{ r.id }}"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>Editar Destinatário</h3>
+        <p>ID #{{ r.id }} — {{ r.job_id }}</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="modal-edit-{{ r.id }}">&#x2715;</button>
+    </div>
+    <form method="post" action="/recipients/edit">
+      <input type="hidden" name="recipient_id" value="{{ r.id }}" />
+      <input type="hidden" name="job_id" value="{{ selected_job }}" />
+      <div class="schedule-form">
+        <label>
+          Nome completo
+          <input type="text" name="name" value="{{ r.name }}" required />
+        </label>
+        <label>
+          E-mail
+          <input type="text" name="email" value="{{ r.email }}" required />
+        </label>
+        <label>
+          Área / Cargo
+          <input type="text" name="area" value="{{ r.area or '' }}" />
+        </label>
+        <label>
+          Lista de envio
+          <select name="list_number">
+            <option value="1" {{ 'selected' if r.list_number == 1 else '' }}>Lista 1 (principal)</option>
+            <option value="2" {{ 'selected' if r.list_number == 2 else '' }}>Lista 2 (secundária)</option>
+          </select>
+        </label>
+        <div class="schedule-actions">
+          <button type="button" class="action-link" data-close-modal="modal-edit-{{ r.id }}" style="border:1px solid var(--line);">Cancelar</button>
+          <button type="submit">Salvar Alterações</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+<script>
+  document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-open-modal');
+      var modal = document.getElementById(id);
+      if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-close-modal');
+      var modal = document.getElementById(id);
+      if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      });
+    }
+  });
+</script>
+{% endblock %}

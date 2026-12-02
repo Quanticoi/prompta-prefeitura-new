@@ -1,0 +1,162 @@
+Termo;Forca;Categoria
+Secretaria da Segurança Pública;3;institucional
+Secretaria de Segurança Pública;3;institucional
+SSP;3;institucional
+SSP-SP;3;institucional
+Segurança Pública;3;institucional
+Secretário da Segurança Pública;3;institucional
+Secretário de Segurança Pública;3;institucional
+Secretaria Executiva da Segurança Pública;3;institucional
+Assessoria de Imprensa;1;institucional
+Conselho Estadual de Segurança Pública;3;institucional
+Secretário da Segurança Pública;3;autoridades
+Osvaldo Nico Gonçalves;3;autoridades
+Secretário Executivo;1;autoridades
+Subsecretário;1;autoridades
+Chefe de Gabinete;1;autoridades
+Delegado-Geral;3;autoridades
+Comandante-Geral;3;autoridades
+Polícia Civil;3;autoridades
+Polícia Militar;3;autoridades
+Polícia Técnico-Científica;3;autoridades
+Polícia Militar;3;policia_militar
+PMESP;3;policia_militar
+PM;1;policia_militar
+Comando Geral;1;policia_militar
+Comandante-Geral;3;policia_militar
+Estado-Maior;1;policia_militar
+Batalhão;3;policia_militar
+Companhia;1;policia_militar
+Pelotão;1;policia_militar
+Regimento;1;policia_militar
+CPA;1;policia_militar
+CPI;1;policia_militar
+CPChq;3;policia_militar
+Comando de Policiamento;3;policia_militar
+Policiamento Ostensivo;3;policia_militar
+Força Tática;3;policia_militar
+ROCAM;3;policia_militar
+ROTA;1;policia_militar
+BAEP;3;policia_militar
+Corpo de Bombeiros;3;policia_militar
+Bombeiros;3;policia_militar
+Polícia Civil;3;policia_civil
+PCSP;3;policia_civil
+Delegacia Geral;3;policia_civil
+Delegado-Geral;3;policia_civil
+Delegacia;3;policia_civil
+Distrito Policial;3;policia_civil
+DP;1;policia_civil
+DEIC;3;policia_civil
+DHPP;3;policia_civil
+DENARC;3;policia_civil
+DECAP;3;policia_civil
+DIPOL;3;policia_civil
+Delegacia Seccional;3;policia_civil
+Departamento de Polícia Judiciária;3;policia_civil
+Delegacia Especializada;3;policia_civil
+Polícia Judiciária;3;policia_civil
+Polícia Técnico-Científica;3;policia_tecnico_cientifica
+Superintendência da Polícia Técnico-Científica;3;policia_tecnico_cientifica
+Instituto de Criminalística;3;policia_tecnico_cientifica
+IC;1;policia_tecnico_cientifica
+Instituto Médico-Legal;3;policia_tecnico_cientifica
+IML;3;policia_tecnico_cientifica
+Perícia;3;policia_tecnico_cientifica
+Perito Criminal;3;policia_tecnico_cientifica
+Médico Legista;3;policia_tecnico_cientifica
+Nomeação;1;atos_administrativos
+Exoneração;1;atos_administrativos
+Designação;1;atos_administrativos
+Dispensa;1;atos_administrativos
+Substituição;1;atos_administrativos
+Cessação;1;atos_administrativos
+Afastamento;1;atos_administrativos
+Readaptação;1;atos_administrativos
+Remoção;1;atos_administrativos
+Transferência;1;atos_administrativos
+Promoção;1;atos_administrativos
+Progressão;1;atos_administrativos
+Aposentadoria;1;atos_administrativos
+Contratação;1;atos_administrativos
+Convocação;1;atos_administrativos
+Concurso Público;1;atos_administrativos
+Processo Seletivo;1;atos_administrativos
+Comissão;1;atos_administrativos
+Grupo de Trabalho;1;atos_administrativos
+Portaria;1;atos_administrativos
+Resolução;1;atos_administrativos
+Decreto;1;atos_administrativos
+Despacho;1;atos_administrativos
+Comunicado;1;atos_administrativos
+Edital;1;atos_administrativos
+Homologação;1;atos_administrativos
+Credenciamento;1;atos_administrativos
+Licitação;1;atos_administrativos
+Pregão;1;atos_administrativos
+Contrato;1;atos_administrativos
+Convênio;1;atos_administrativos
+Acordo de Cooperação;1;atos_administrativos
+Operação;1;operacoes
+Operação integrada;3;operacoes
+Ação policial;3;operacoes
+Força-tarefa;3;operacoes
+Mandado de prisão;3;operacoes
+Mandado de busca;3;operacoes
+Busca e apreensão;3;operacoes
+Prisão;3;operacoes
+Apreensão;1;operacoes
+Captura;1;operacoes
+Investigação;3;operacoes
+Inquérito;3;operacoes
+Repressão;1;operacoes
+Combate ao crime;3;operacoes
+Inteligência policial;3;operacoes
+Crime organizado;3;operacoes
+Organização criminosa;3;operacoes
+Homicídio;3;temas_seguranca
+Feminicídio;3;temas_seguranca
+Latrocínio;3;temas_seguranca
+Roubo;3;temas_seguranca
+Furto;3;temas_seguranca
+Roubo de veículo;3;temas_seguranca
+Furto de veículo;3;temas_seguranca
+Roubo de celular;3;temas_seguranca
+Furto de celular;3;temas_seguranca
+Receptação;3;temas_seguranca
+Estupro;3;temas_seguranca
+Violência doméstica;3;temas_seguranca
+Violência contra a mulher;3;temas_seguranca
+Crime organizado;3;temas_seguranca
+Tráfico de drogas;3;temas_seguranca
+Drogas;3;temas_seguranca
+Armas;3;temas_seguranca
+Porte ilegal;3;temas_seguranca
+Posse ilegal;3;temas_seguranca
+Sequestro;3;temas_seguranca
+Extorsão;3;temas_seguranca
+Estelionato;3;temas_seguranca
+Fraude;1;temas_seguranca
+Golpe;1;temas_seguranca
+Crimes cibernéticos;3;temas_seguranca
+Cybercrime;3;temas_seguranca
+Lavagem de dinheiro;3;temas_seguranca
+Gonçalves;1;autoridades
+Atividade Delegada;3;operacoes
+Capacitação;1;atos_administrativos
+Infraestrutura;1;atos_administrativos
+Equipamentos;1;atos_administrativos
+Tecnologia;1;atos_administrativos
+Armamentos;1;atos_administrativos
+Viaturas;1;atos_administrativos
+Sistemas;1;atos_administrativos
+Compras;1;atos_administrativos
+Aditivos;1;atos_administrativos
+Reajustes;1;atos_administrativos
+Processos disciplinares;1;atos_administrativos
+Sindicâncias;1;atos_administrativos
+Corregedorias;1;atos_administrativos
+Conselhos;1;atos_administrativos
+Crimes digitais;3;temas_seguranca
+Fontes abertas;1;atos_administrativos
+Criptoativos;1;atos_administrativos

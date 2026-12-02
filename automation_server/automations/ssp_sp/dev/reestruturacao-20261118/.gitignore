@@ -1,0 +1,5 @@
+# Fontes, respostas reais, backups e logs de execução são evidências locais.
+*
+!.gitignore
+!COMPARACAO.txt
+!RESULTADO.txt

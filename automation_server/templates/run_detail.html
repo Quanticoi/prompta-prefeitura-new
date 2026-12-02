@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="run-title-wrap">
+  <div>
+    <div class="history-kicker">Historico de execucao</div>
+    <h2 class="run-title">{{ run.job_id }} &mdash; Run #{{ run.id }}</h2>
+  </div>
+  <div class="run-actions">
+    <a href="/runs" class="action-link">&#8592; Execucoes</a>
+    <form method="post" action="/runs/execute" data-run-submit style="margin:0;">
+      <input type="hidden" name="job_id" value="{{ run.job_id }}" />
+      <button type="submit" data-submit-label class="secondary-btn">Reexecutar</button>
+    </form>
+    <form method="post" action="/runs/delete" onsubmit="return confirm('Apagar execucao #{{ run.id }} do historico?');" style="margin:0;">
+      <input type="hidden" name="run_id" value="{{ run.id }}" />
+      <button type="submit" class="warn">Excluir</button>
+    </form>
+  </div>
+</div>
+
+{% if run.status == 'running' %}
+<div class="card progress-shell" id="progress-shell">
+  <div class="progress-head">
+    <div>
+      <p class="metric-label" style="margin:0 0 4px;">Em andamento</p>
+      <p style="margin:0; font-size:13px; color:var(--ink-soft);">Processamento iniciado. Atualizando automaticamente...</p>
+    </div>
+    <span class="chip running">Processando</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar"></div>
+  </div>
+</div>
+{% endif %}
+
+<div class="run-metrics-grid">
+  <div class="card metric-card">
+    <p class="metric-label">Inicio</p>
+    <p class="metric-number" id="run-started">{{ run.started_at_fmt }}</p>
+  </div>
+  <div class="card metric-card">
+    <p class="metric-label">Duracao</p>
+    <p class="metric-number" id="run-duration">{% if run.duration_seconds %}{{ "%.1f"|format(run.duration_seconds) }}s{% else %}-{% endif %}</p>
+  </div>
+  <div class="card metric-card">
+    <p class="metric-label">Status</p>
+    <p id="run-status-wrap" style="margin-top:6px;">
+      <span class="chip {{ 'ok' if run.status == 'success' else 'bad' if run.status == 'failed' else 'running' }}" id="run-status">
+        {{ 'Sucesso' if run.status == 'success' else 'Falha' if run.status == 'failed' else run.status }}
+      </span>
+    </p>
+  </div>
+  <div class="card metric-card">
+    <p class="metric-label">Notificacao</p>
+    <p id="run-email-wrap" style="margin-top:6px;">
+      <span class="chip {{ 'ok' if run.email_status == 'sucesso' else 'bad' if run.email_status == 'falha' else 'neutral' }}" id="run-email-status">
+        {{ run.email_status or '-' }}
+      </span>
+    </p>
+  </div>
+  <div class="card metric-card">
+    <p class="metric-label">Exit Code</p>
+    <p class="metric-number" id="run-exit-code" style="font-family:'IBM Plex Mono',monospace;">{{ run.exit_code if run.exit_code is not none else '-' }}</p>
+  </div>
+</div>
+
+{% if run.status == 'failed' %}
+<div class="card critical-box" id="run-error-box">
+  <h3>Erro na execucao</h3>
+  <p id="run-summary" style="margin:0 0 6px; font-size:13px;">{{ run.summary or 'Falha durante o processamento da automacao.' }}</p>
+</div>
+{% endif %}
+
+<div class="card log-shell" style="margin-top:16px;">
+  <div class="log-shell-head">
+    <span class="log-shell-title">Log da execucao &mdash; run #{{ run.id }}</span>
+    <span class="log-meta" id="run-log-file">{{ run.log_file or 'sem arquivo de log' }}</span>
+  </div>
+  <pre class="log-box" id="run-log-text">{% if log_text %}{{ log_text }}{% else %}Aguardando saida...{% endif %}</pre>
+</div>
+
+<script>
+  document.querySelectorAll('[data-run-submit]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      var button = form.querySelector('[data-submit-label]');
+      if (button) { button.disabled = true; button.textContent = 'Iniciando...'; }
+    });
+  });
+
+  (function () {
+    var currentStatus = '{{ run.status }}';
+    if (currentStatus !== 'running') return;
+
+    var runId = '{{ run.id }}';
+    var startedEl = document.getElementById('run-started');
+    var durationEl = document.getElementById('run-duration');
+    var statusEl = document.getElementById('run-status');
+    var emailEl = document.getElementById('run-email-status');
+    var exitEl = document.getElementById('run-exit-code');
+    var logFileEl = document.getElementById('run-log-file');
+    var logTextEl = document.getElementById('run-log-text');
+    var errorBoxEl = document.getElementById('run-error-box');
+    var progressEl = document.getElementById('progress-shell');
+
+    function chipClass(status) {
+      return status === 'success' ? 'chip ok' : status === 'failed' ? 'chip bad' : 'chip running';
+    }
+
+    function emailChipClass(es) {
+      return es === 'sucesso' ? 'chip ok' : es === 'falha' ? 'chip bad' : 'chip neutral';
+    }
+
+    function refreshRun() {
+      fetch('/api/runs/' + runId, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (payload) {
+          var run = payload.run;
+
+          startedEl.textContent = run.started_at_fmt;
+          durationEl.textContent = run.duration_seconds ? parseFloat(run.duration_seconds).toFixed(1) + 's' : '-';
+          statusEl.className = chipClass(run.status);
+          statusEl.textContent = run.status === 'success' ? 'Sucesso' : run.status === 'failed' ? 'Falha' : run.status;
+          emailEl.className = emailChipClass(run.email_status);
+          emailEl.textContent = run.email_status || '-';
+          exitEl.textContent = run.exit_code != null ? run.exit_code : '-';
+          logFileEl.textContent = run.log_file || 'sem arquivo de log';
+          logTextEl.textContent = payload.log_text || 'Aguardando saida...';
+
+          var isAtBottom = logTextEl.scrollHeight - logTextEl.scrollTop <= logTextEl.clientHeight + 40;
+          if (isAtBottom) logTextEl.scrollTop = logTextEl.scrollHeight;
+
+          if (run.status === 'failed') {
+            if (!errorBoxEl) {
+              errorBoxEl = document.createElement('div');
+              errorBoxEl.className = 'card critical-box';
+              errorBoxEl.id = 'run-error-box';
+              errorBoxEl.innerHTML = '<h3>Erro na execucao</h3><p id="run-summary" style="margin:0;font-size:13px;"></p>';
+              logTextEl.closest('.log-shell').insertAdjacentElement('beforebegin', errorBoxEl);
+            }
+            errorBoxEl.style.display = 'block';
+            var sumEl = document.getElementById('run-summary');
+            if (sumEl) sumEl.textContent = run.summary || 'Falha durante o processamento.';
+          }
+
+          if (run.status !== 'running') {
+            if (progressEl) progressEl.remove();
+            return;
+          }
+
+          setTimeout(refreshRun, 3000);
+        })
+        .catch(function () { setTimeout(refreshRun, 5000); });
+    }
+
+    setTimeout(refreshRun, 1500);
+  })();
+</script>
+{% endblock %}

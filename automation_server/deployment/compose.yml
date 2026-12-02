@@ -1,0 +1,181 @@
+name: prompta-product
+x-app: &app
+  build:
+    context: ../..
+    dockerfile: automation_server/deployment/services/product/Dockerfile
+  image: prompta-product:local
+  environment: &db
+    PRODUCT_RUN_MODE: ${PRODUCT_RUN_MODE:-homologacao}
+    PRODUCT_DATABASE_URL: postgresql://product:${PRODUCT_DB_PASSWORD:?configure PRODUCT_DB_PASSWORD}@postgres/product
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+x-worker: &worker
+  <<: *app
+  environment: &queue
+    <<: *db
+    PRODUCT_BROKER_URL: amqp://product:${PRODUCT_BROKER_PASSWORD:?configure PRODUCT_BROKER_PASSWORD}@rabbitmq:5672//
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    rabbitmq: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: product
+      POSTGRES_USER: product
+      POSTGRES_PASSWORD: ${PRODUCT_DB_PASSWORD:?}
+    volumes: [product-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, product]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4.0.5-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: product
+      RABBITMQ_DEFAULT_PASS: ${PRODUCT_BROKER_PASSWORD:?}
+    volumes: [product-broker:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+  objects:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: product-storage
+      MINIO_ROOT_PASSWORD: ${PRODUCT_STORAGE_PASSWORD:?configure PRODUCT_STORAGE_PASSWORD}
+    volumes: [product-objects:/data]
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    volumes: [product-index:/qdrant/storage]
+  opensearch:
+    image: opensearchproject/opensearch:2.19.4
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    networks: [catalog]
+    volumes: [product-excerpts:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=3s' | grep -q '\"timed_out\":false'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  capture:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:${PRODUCT_CAPTURE_PORT:-18025}:8025"]
+  migrate:
+    <<: *app
+    environment:
+      <<: *db
+      PRODUCT_ROOT_EMAIL: ${PRODUCT_ROOT_EMAIL:-}
+      PRODUCT_PUBLIC_URL: ${PRODUCT_PUBLIC_URL:-}
+      PRODUCT_ROOT_SECRET_ARN: ${PRODUCT_ROOT_SECRET_ARN:-}
+    command: python -m prompta migrate
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *app
+    environment:
+      <<: *db
+      PRODUCT_STORAGE_USER: product-reader
+      PRODUCT_STORAGE_SECRET_FILE: /run/storage/password
+      GOOGLE_API_KEY: ${GEMINI_API_KEY:-}
+      PRODUCT_EMBEDDING_MODEL: ${PRODUCT_EMBEDDING_MODEL:-models/gemini-embedding-001}
+    volumes: [reader-key:/run/storage:ro]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      storage-init: {condition: service_completed_successfully}
+    command: uvicorn prompta.api:app --host 0.0.0.0 --port 8000
+  storage-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on: [objects]
+    volumes: [reader-key:/run/storage]
+    environment:
+      STORAGE_PASSWORD: ${PRODUCT_STORAGE_PASSWORD:?}
+    entrypoint: /bin/sh
+    command:
+      - -ec
+      - |
+        until mc alias set local http://objects:9000 product-storage "$$STORAGE_PASSWORD"; do sleep 2; done
+        mc mb --ignore-existing local/edicoes
+        if [ ! -s /run/storage/password ]; then
+          umask 077
+          head -c 32 /dev/urandom | base64 > /run/storage/password
+          chown 10001:10001 /run/storage/password
+        fi
+        mc admin user add local product-reader "$$(cat /run/storage/password)"
+        mc admin policy attach local readonly --user product-reader
+  outbox:
+    <<: *worker
+    command: python -m prompta.outbox
+  scheduler:
+    <<: *worker
+    command: celery -A prompta.worker beat --schedule=/tmp/prompta-schedule
+  schedule:
+    <<: *worker
+    command: celery -A prompta.worker worker -Q schedule --concurrency=1
+  source:
+    <<: *worker
+    build:
+      context: ../..
+      dockerfile: automation_server/deployment/services/product/Dockerfile
+      target: browser
+    image: prompta-source:local
+    environment:
+      <<: *queue
+      PRODUCT_STORAGE_PASSWORD: ${PRODUCT_STORAGE_PASSWORD:?}
+      INLABS_USER: ${INLABS_USER:-}
+      INLABS_PASSWORD: ${INLABS_PASSWORD:-}
+    command: celery -A prompta.worker worker -Q source --concurrency=2
+  editorial:
+    <<: *worker
+    networks: [default, catalog]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      rabbitmq: {condition: service_healthy}
+      opensearch: {condition: service_healthy}
+    environment:
+      <<: *queue
+      GOOGLE_API_KEY: ${GEMINI_API_KEY:-}
+      PRODUCT_MODEL: ${PRODUCT_MODEL:-gemini-2.5-flash}
+      PRODUCT_FROM: ${PRODUCT_FROM:-boletins@prompta.invalid}
+      PRODUCT_MODEL_PRICES: ${PRODUCT_MODEL_PRICES:-}
+    command: celery -A prompta.worker worker -Q editorial,resume --concurrency=2
+  delivery:
+    <<: *worker
+    environment:
+      <<: *queue
+      PRODUCT_SMTP_HOST: ${PRODUCT_SMTP_HOST:-capture}
+      PRODUCT_SMTP_PORT: ${PRODUCT_SMTP_PORT:-1025}
+      PRODUCT_SMTP_USER: ${PRODUCT_SMTP_USER:-}
+      PRODUCT_SMTP_PASSWORD: ${PRODUCT_SMTP_PASSWORD:-}
+      PRODUCT_DELIVERY_PAUSED: ${PRODUCT_DELIVERY_PAUSED:-false}
+    command: celery -A prompta.worker worker -Q delivery --concurrency=1
+  index:
+    <<: *worker
+    environment:
+      <<: *queue
+      GOOGLE_API_KEY: ${GEMINI_API_KEY:-}
+      PRODUCT_EMBEDDING_MODEL: ${PRODUCT_EMBEDDING_MODEL:-models/gemini-embedding-001}
+    command: celery -A prompta.worker worker -Q index --concurrency=1
+  web:
+    build:
+      context: ../web
+    ports: ["127.0.0.1:${PRODUCT_PORT:-18091}:80"]
+    depends_on: [api]
+volumes:
+  reader-key:
+  product-db:
+  product-broker:
+  product-objects:
+  product-index:
+  product-excerpts:
+networks:
+  catalog:
+    internal: true
+

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card section-header-card" style="margin-bottom:20px;">
+  <div class="sched-head-copy">
+    <h2 class="section-title">Gerenciamento de Agendamentos</h2>
+    <p class="section-subtitle">Configure os horarios e frequencia de cada automacao. Se um horario falhar, a proxima tentativa ocorre no proximo slot agendado.</p>
+  </div>
+  <form method="post" action="/schedules/sync" class="inline-form" style="flex-shrink:0;">
+    <button type="submit" class="secondary-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.68"/></svg>
+      Sincronizar Workflows
+    </button>
+  </form>
+</div>
+
+<table class="table-modern sched-table">
+  <thead>
+    <tr>
+      <th>Automacao</th>
+      <th>Status</th>
+      <th>Frequencia</th>
+      <th>Horarios</th>
+      <th>Proxima execucao</th>
+      <th>Acoes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>
+        <div style="font-weight:700; font-size:13px; color:var(--ink);">{{ row.job_id }}</div>
+        <div style="font-size:11px; color:var(--ink-muted); margin-top:3px; font-family:'IBM Plex Mono',monospace;">{{ row.workflow_file or '-' }}</div>
+      </td>
+      <td>
+        <span class="chip {{ 'ok' if row.is_enabled else 'neutral' }}">{{ 'Ligado' if row.is_enabled else 'Desligado' }}</span>
+      </td>
+      <td style="font-size:13px;">
+        <strong>
+          {{ 'Dias uteis' if row.schedule_mode == 'weekdays' else 'Todos os dias' if row.schedule_mode == 'daily' else 'Semanal' if row.schedule_mode == 'weekly' else row.schedule_mode }}
+        </strong>
+        {% if row.schedule_mode == 'weekly' %}
+        <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">
+          {% set dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'] %}
+          Dia: {{ dias[row.schedule_weekday | int] if row.schedule_weekday is not none else '-' }}
+        </div>
+        {% endif %}
+      </td>
+      <td>
+        <div class="time-chip-row">
+          {% for slot in row.schedule_slots %}
+          <span class="time-chip">{{ slot.time_label }}</span>
+          {% endfor %}
+          {% if not row.schedule_slots %}
+          <span style="font-size:12px; color:var(--ink-muted);">-</span>
+          {% endif %}
+        </div>
+      </td>
+      <td style="font-size:12px; color:var(--ink-soft); white-space:nowrap;">{{ row.next_run_fmt }}</td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="edit-btn" data-open-modal="modal-{{ row.job_id }}" style="font-size:12px; min-height:30px; padding:5px 12px;">
+            Editar
+          </button>
+
+          <form method="post" action="/schedules/toggle" class="inline-form">
+            <input type="hidden" name="job_id" value="{{ row.job_id }}" />
+            <input type="hidden" name="enabled" value="{{ 0 if row.is_enabled else 1 }}" />
+            <button type="submit" class="{{ 'warn' if row.is_enabled else '' }}" style="font-size:12px; min-height:30px; padding:5px 12px;">
+              {{ 'Desligar' if row.is_enabled else 'Ligar' }}
+            </button>
+          </form>
+
+          <form method="post" action="/runs/execute" class="inline-form"
+                onsubmit="return confirm('Disparar {{ row.job_id }} para TODOS os destinatarios?')">
+            <input type="hidden" name="job_id" value="{{ row.job_id }}" />
+            <button type="submit" class="secondary-btn" style="font-size:12px; min-height:30px; padding:5px 12px;">
+              ▶ Executar
+            </button>
+          </form>
+
+          <form method="post" action="/runs/execute_test" class="inline-form"
+                onsubmit="return confirm('Disparar TESTE de {{ row.job_id }} apenas para rui.lima?')">
+            <input type="hidden" name="job_id" value="{{ row.job_id }}" />
+            <button type="submit" class="btn-test" style="font-size:12px; min-height:30px; padding:5px 12px;">
+              🧪 Testar
+            </button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for row in rows %}
+<div class="modal-overlay" id="modal-{{ row.job_id }}" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal="modal-{{ row.job_id }}"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>Editar Agendamento</h3>
+        <p>{{ row.job_id }}</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="modal-{{ row.job_id }}">&#x2715;</button>
+    </div>
+    <form method="post" action="/schedules/update" class="schedule-form" data-schedule-form>
+      <input type="hidden" name="job_id" value="{{ row.job_id }}" />
+
+      <label>
+        Horarios de execucao
+        <input type="text" name="time_slots"
+          value="{{ row.schedule_time_slots }}"
+          placeholder="08:00, 10:00, 12:00, 14:00, 16:00, 17:00"
+          required />
+        <span class="field-help">Separe por virgula. Ex.: 08:00, 10:00, 14:00, 17:00</span>
+      </label>
+
+      <label>
+        Frequencia
+        <select name="mode" data-mode-select>
+          <option value="weekdays" {{ 'selected' if row.schedule_mode == 'weekdays' else '' }}>Dias uteis (Seg–Sex)</option>
+          <option value="daily" {{ 'selected' if row.schedule_mode == 'daily' else '' }}>Todos os dias</option>
+          <option value="weekly" {{ 'selected' if row.schedule_mode == 'weekly' else '' }}>Semanal</option>
+        </select>
+      </label>
+
+      <label data-weekday-wrap>
+        Dia da semana
+        <select name="weekday">
+          <option value="0" {{ 'selected' if row.schedule_weekday == '0' else '' }}>Domingo</option>
+          <option value="1" {{ 'selected' if row.schedule_weekday == '1' else '' }}>Segunda</option>
+          <option value="2" {{ 'selected' if row.schedule_weekday == '2' else '' }}>Terca</option>
+          <option value="3" {{ 'selected' if row.schedule_weekday == '3' else '' }}>Quarta</option>
+          <option value="4" {{ 'selected' if row.schedule_weekday == '4' else '' }}>Quinta</option>
+          <option value="5" {{ 'selected' if row.schedule_weekday == '5' else '' }}>Sexta</option>
+          <option value="6" {{ 'selected' if row.schedule_weekday == '6' else '' }}>Sabado</option>
+        </select>
+      </label>
+
+      <div class="preset-box">
+        <span class="preset-title">Preset padrao</span>
+        <button type="button" class="ghost-btn" data-apply-default-times>
+          08:00 &nbsp;10:00 &nbsp;12:00 &nbsp;14:00 &nbsp;16:00 &nbsp;17:00
+        </button>
+      </div>
+
+      <div class="schedule-actions">
+        <button type="button" class="action-link" data-close-modal="modal-{{ row.job_id }}" style="border:1px solid var(--line);">Cancelar</button>
+        <button type="submit">Salvar Alteracoes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+<script>
+  document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-open-modal');
+      var modal = document.getElementById(id);
+      if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-close-modal');
+      var modal = document.getElementById(id);
+      if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      });
+    }
+  });
+
+  document.querySelectorAll('[data-schedule-form]').forEach(function (form) {
+    var modeSelect = form.querySelector('[data-mode-select]');
+    var weekdayWrap = form.querySelector('[data-weekday-wrap]');
+    var defaultBtn = form.querySelector('[data-apply-default-times]');
+    var timeInput = form.querySelector('input[name="time_slots"]');
+
+    function applyVisibility() {
+      weekdayWrap.style.display = modeSelect.value === 'weekly' ? 'flex' : 'none';
+    }
+
+    modeSelect.addEventListener('change', applyVisibility);
+    if (defaultBtn && timeInput) {
+      defaultBtn.addEventListener('click', function () {
+        timeInput.value = '08:00, 10:00, 12:00, 14:00, 16:00, 17:00';
+      });
+    }
+    applyVisibility();
+  });
+</script>
+{% endblock %}

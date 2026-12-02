@@ -1,0 +1,61 @@
+SSP - REESTRUTURAÇÃO E TESTE REAL PELA INTERFACE - 18/11/2026
+
+Resultado confirmado: execução 20, POST /runs/execute (mesma rota do botão),
+http://localhost:8084/runs/20. Início 20:18:37, fim 20:21:52 (São Paulo).
+Duração: 194,45668 segundos (3min14). exit_code=0, email_status=sucesso.
+SMTP confirmou envio para rui.lima@fsbholding.com.br. Isso confirma aceitação
+pelo servidor SMTP; a chegada à caixa depende da confirmação do destinatário.
+
+498 candidatos com decisão explícita e IDs preservados: 94 incluídos,
+404 excluídos com motivo. Consolidação em 60 tópicos, cada incluído em uma
+posição e todos os tópicos com fontes. MIME real contém texto e HTML.
+32 contextos completos + 35 reparos individuais = 67 gerações reais.
+Nenhum reaproveitamento de respostas Gemini nesta execução. Os oito PDFs
+foram reutilizados após validação do cache; quatro cadernos foram extraídos.
+Extração dos quatro PDFs: aproximadamente 24 segundos.
+
+Comparação observada: execução 17 do fluxo anterior, com SMTP bem-sucedido,
+durou 22min51, com 93 gerações lógicas e duas repetições de transporte.
+A execução 20 levou aproximadamente 86% menos tempo. É uma comparação entre
+execuções reais, não um benchmark controlado: latência do provedor e estado
+dos downloads variam. Sem cache, baixar PDFs acrescenta tempo e pode exigir
+repetições. O resultado não estabelece duração garantida para outras edições.
+
+O QUE MUDOU
+Comparados governo_sp, governo_rj, prefeitura e diario_uniao sem editá-los.
+Adotada uma avaliação editorial por contexto, seguida de consolidação local
+e SMTP, retirando a segunda revisão geral pelo modelo. Os cortes de fontes
+dos outros fluxos não foram copiados: SSP exige leitura e cobertura integral.
+Preservados coleta, filtro, CSV, modelo, credenciais, destinatário e SMTP.
+Nenhuma fila/serviço/dependência nova. Concorrência local existente: até quatro.
+
+R03: objeto administrativo rotineiro não vira aquisição operacional somente
+porque o modelo mudou o rótulo; exceção material comprovada continua possível.
+R08: município não comprovado é omitido, sem inventar total; objeto e
+identificador continuam sujeitos à comprovação literal.
+R09: fonte integral sem vínculo SSP tem exclusão editorial motivada, inclusive
+nos grupos processuais. Evidência incompleta quando existe possível vínculo
+na fonte continua exigindo reparo. Exclusão editorial não mascara erro técnico.
+R10: cobertura ausente, fato sem prova e falha técnica ainda bloqueiam envio
+se persistirem após o reparo individual. Não há envio parcial silencioso.
+
+VALIDAÇÃO
+209 testes aprovados, incluindo integração do entrypoint, cobertura,
+contratos, limites, números, datas, regras complementares e falhas SMTP/API.
+Conferidos os seis arquivos principais do container contra o checkout por
+SHA-256. Conferidos os 95 arquivos externos registrados no início: intactos.
+O painel local está atualizado; não houve publicação em produção nesta etapa.
+
+EVIDÊNCIAS LOCAIS (ignoradas no Git por conterem corpus e respostas extensas)
+envio-interface-3.json e envio-interface-3.status.json: identificação e log API.
+codigo-execucao20.json: hashes dos arquivos efetivamente executados.
+resultado-execucao20.json: métricas e verificações do boletim real.
+auditoria-runtime/20261118T201923773014/: candidatos, prompts e respostas,
+analises.json, boletim.json e boletim.eml efetivamente enviado; preview.txt e
+preview.html extraídos desse MIME para conferência.
+
+Tentativas anteriores nesta etapa também foram registradas: 18 (4min49,
+município/vínculo), 19 (3min19, processo de órgão externo atribuído à SSP).
+Nenhuma delas enviou email. A tentativa 20 concluiu com respostas novas.
+A seleção e a redação ainda dependem do modelo e podem variar entre execuções;
+os testes comprovam os casos cobertos, não perfeição editorial de toda edição.

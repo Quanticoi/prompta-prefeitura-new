@@ -1,0 +1,63 @@
+# Nome do seu workflow, aparecerá na aba "Actions" do GitHub
+name: Governo Federal
+
+# Define os gatilhos (triggers) que iniciarão o workflow
+on:
+  # 1. Rodar automaticamente de Segunda a Sexta, às 12:00 UTC (9:00 no horário de Brasília)
+  schedule:
+    - cron: '0 12 * * 1-5' # ┌───────────── minuto (0 - 59)
+                          # │ ┌───────────── hora (0 - 23) --> 10h UTC = 7h BRT
+                          # │ │ ┌───────────── dia do mês (1 - 31) --> * = todos
+                          # │ │ │ ┌───────────── mês (1 - 12) --> * = todos
+                          # │ │ │ │ ┌───────────── dia da semana (0 - 6) --> 1-5 = Seg a Sex
+
+  # 2. Permitir que você rode manualmente pela interface do GitHub
+  workflow_dispatch:
+
+# Define as tarefas que serão executadas
+jobs:
+  run-analysis-script:
+    # Usa a versão mais recente do Ubuntu como ambiente de execução
+    # O agendador do produto encaminha o boletim para revisão humana.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Passo 1: Clona o seu repositório para dentro do ambiente de execução
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Passo 2: Configura o ambiente Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      # Passo 3: Instala as dependências do seu projeto
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automa_gov_federal/requirements.txt
+      # Passo 4: Baixa os pacotes de dados necessários para o NLTK
+      - name: Download NLTK Data
+        run: |
+          python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('rslp')"
+      
+      # Passo 5: Baixar modelo de linguagem do spaCy
+      - name: Baixar modelo de linguagem do spaCy
+        run: python -m spacy download pt_core_news_sm
+        
+      # Passo 6: Instalar navegadores para o Playwright (método alternativo)
+      - name: Instalar navegadores para o Playwright
+        run: playwright install chromium --with-deps
+
+      # Passo 7: Executa o seu script Python!
+      - name: Run DOU Analysis Script
+        env:
+          # Mapeia os segredos do GitHub para variáveis de ambiente
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          INLABS_USER: ${{ secrets.INLABS_USER }}
+          INLABS_PASSWORD: ${{ secrets.INLABS_PASSWORD }}
+        run: python automa_gov_federal/rodagem_dou.py

@@ -1,0 +1,39 @@
+name: Análise Diária do Diário Oficial de Saquarema
+
+on:
+  schedule:
+    # Roda de segunda a sexta, às 9h da manhã no horário de Brasília (12h UTC)
+    - cron: '0 12 * * 1-5'
+  workflow_dispatch: # Permite iniciar manualmente
+
+jobs:
+  run_analysis_saquarema:
+    # O agendador do produto encaminha o boletim para revisão humana.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Obter o código do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar ambiente Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. Instalar dependências do Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automa_saquarema/requirements_saquarema.txt
+
+      - name: 4. Instalar pacotes de dados de NLP
+        run: |
+          python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('rslp'); nltk.download('punkt_tab')"
+          python -m spacy download pt_core_news_sm
+
+      - name: 5. Executar o script de análise de Saquarema
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python automa_saquarema/rodagem_dos.py

@@ -1,0 +1,53 @@
+SSP — comparação e simplificação de 18/11/2026
+
+Pedido: observar os demais diários sem alterá-los; adaptar a estrutura ao escopo
+SSP de automation_server/dev/espec-ssp.md e spec-complementar-ssp.md; testar pela
+rota da interface, com envio real autorizado para Rui.
+
+Leitura dos fluxos existentes (sem alterações):
+- governo_sp/exec_diario_govsp.py: contexto -> geração -> guardrails -> SMTP.
+  Limita registros por categoria e tamanho dos textos.
+- governo_rj/exec_diario_govrj.py: contexto -> geração com repetição de falhas
+  técnicas -> guardrails -> SMTP. Há limites de contexto e espera explícita.
+- prefeitura/exec_diario_pref.py: count_tokens, orçamento de entrada,
+  geração, guardrails e SMTP; reduz o conjunto quando excede o orçamento.
+- diario_uniao: geração com repetição técnica, guardrails e SMTP.
+
+Conclusão: adotar uma avaliação editorial, como nesses fluxos. Não copiar os
+cortes de fontes, pois o escopo SSP exige cobertura integral. Fila/Celery não
+reduziria o número de gerações nem resolveria a rejeição editorial.
+
+Antes: análise em 57 lotes, segmentações intermediárias e segunda avaliação de
+todos os incluídos. Execução local 17: sucesso SMTP, porém 22min51, 93 chamadas
+lógicas de geração e 2 repetições de transporte.
+
+Novo caminho: coleta/filtro existentes -> contagem real de tokens -> contextos
+com publicações completas -> uma avaliação editorial -> consolidação/ranking locais ->
+renderização/MIME/SMTP existentes. A resposta compacta mantém decisão explícita
+para cada ID: notícias, processuais ou exclusões motivadas. Não existe exclusão
+implícita por ausência. Um reparo individual por publicação pendente preserva
+decisões já aprovadas. Tanto o entrypoint quanto os ensaios usam a mesma chamada
+REST ao Gemini, com orçamento de saída e raciocínio explícitos.
+
+Limites: 25 publicações e 200 mil tokens por contexto; até quatro chamadas
+simultâneas, usando a concorrência local já existente. Uma única chamada com a
+edição inteira foi testada e rejeitada: a entrada cabia (793.838 tokens), mas a
+saída atingia MAX_TOKENS e a seleção confundia rotina individual com notícia.
+Os limites finais evitam depender apenas do teto máximo de entrada do modelo.
+
+Se o conjunto ultrapassar o orçamento, divide publicações completas. Somente se
+um ato isolado exceder o contexto, todos seus segmentos são lidos e referências
+literais consolidadas antes de uma decisão única. Falha de cobertura impede SMTP.
+
+Regras R01–R10 permanecem na avaliação única e nos validadores/consolidadores
+locais já testados. Fontes, datas, contagens, links, posição e MIME são locais.
+O modelo continua gemini-2.5-flash. Nenhuma alteração dos outros diários,
+dependências, serviços, destinatários ou agendamentos integra esta mudança.
+
+Evidências e medições reais ficam nos diretórios ensaio-* e envio-interface-*.
+Teste de contrato não substitui revisão da prévia nem confirmação SMTP real.
+
+Conclusão do teste real: execução 20 concluída pela API do botão em 3min14,
+exit 0 e SMTP confirmado. 498 decisões, 60 tópicos, 67 gerações reais;
+209 testes aprovados. PDFs validados em cache; respostas do Gemini novas.
+Detalhes, limitações e caminhos de evidências em RESULTADO.txt.

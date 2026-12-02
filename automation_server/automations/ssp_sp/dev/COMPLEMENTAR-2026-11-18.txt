@@ -1,0 +1,100 @@
+AJUSTES EDITORIAIS SSP — 18/11/2026
+
+Escopo e execução
+Implementação da spec-complementar-ssp.md exclusivamente neste módulo SSP.
+Reaproveitados análise inicial, revisão editorial, reparos e renderizador existentes.
+Coleta, filtros, cadernos, modelo/provedor, aplicação, outros diários, destinatários,
+assunto e mecanismo de envio não foram alterados. Sem commit, push, deploy ou
+e-mail real nesta tarefa. As mudanças preexistentes de .env e .env.example foram
+preservadas. Conferência SHA-256 de 95 arquivos externos: nenhuma mudança.
+
+Mapa R01–R10 para funções reais
+R01: politica_editorial.risco_comprovado/aplicar exigem evidência literal, vínculo
+     institucional e fato adverso contextualizado. Tema delicado não promove risco;
+     item relevante sem risco volta à seleção normal. Bloco vazio é omitido.
+R02: politica_editorial.classe_prioridade/ranking/consolidar e
+     relatorio_ssp.montar_boletim consolidam e ordenam globalmente após os lotes.
+     Classe, alcance, efeito e urgência precedem o desempate por ID. O teto existente
+     de três destaques mantém os excedentes nas editorias, sem perda de cobertura.
+R03: politica_editorial.validar_avaliacao/aplicar registram motivo/evidência,
+     filtram rotina e exigem exceção contextual. Designação não vira aquisição
+     apenas por citar equipamento. Incluídos testes de kits, helicópteros e IFSP.
+R04: politica_editorial.consolidar reúne notificações elegíveis por corporação,
+     município, tipo, estágio e data. Conta notificações, preserva IDs e fontes;
+     não infere número de estabelecimentos nem mistura advertência e interdição.
+R05: selecao_editorial.revisar_selecao aceita síntese revisada; validar_resposta,
+     validar_fatos e chamar_validando verificam teto, estágio, escopo e fatos.
+     Alvo 280/teto 450 já existentes mantidos. Reparo limitado, sem truncamento.
+R06: politica_editorial.aplicar remove impactos genéricos ou sem prova adicional;
+     montar_boletim retira impactos comuns. renderizar usa Atenção no risco e
+     elimina Interpretação. Observação opcional, literal e não repetida no resumo.
+R07: registrar_candidatos identifica por proveniência, não somente texto.
+     montar_boletim preserva IDs, chaves completas de processo/corporação e unidade
+     de contagem. Registro sem processo seguro muda o grupo para publicações.
+R08: validar_avaliacao/consolidar validam registros de instrumentos e calculam
+     separadamente instrumentos e municípios. Identificador ausente ou lista vazia
+     impede total exato; conflito de identidade gera erro, sem correção artificial.
+R09: politica_editorial.aplicar verifica hierarquia e autoridade/destinação
+     explícita. Relação externa relevante vai a Outros órgãos; ausência de vínculo
+     exclui. Cargo de Médico Legista, isoladamente, não comprova filiação à SSP.
+R10: montar_boletim garante cobertura e posição única após consolidação;
+     destinos/renderizar preservam PDF/página, deduplicam destinos e escapam HTML.
+     Falhas de cobertura, contrato, evidência ou fonte mantêm bloqueio do envio.
+
+Validação concluída
+140 testes aprovados em Docker, com --network none, sem testes ignorados neste
+ambiente. Gemini e SMTP simulados, inclusive no entrypoint real. Conversão do novo
+esquema pelo SDK google.generativeai instalado aprovada, sem chamada à API.
+git diff --check aprovado após limpeza de linha em branco final.
+
+Cobertura dos critérios da spec
+T01–T03, T06–T19, T22–T24: tests/test_complementar.py, fixtures_complementar.py e
+test_amostra_complementar.py; falsos positivos, exceções e falhas de evidência.
+T04–T05, T20 e T24: test_selecao_editorial.py; lotes distintos, inversão de entrada,
+reparo de síntese e cobertura obrigatória. T05 também compara o corpus completo.
+T11–T13 e T21: test_relatorio.py e test_complementar.py; mesmo processo, anos e
+corporações diferentes, processo sem identificação, agregado residual e topo único.
+T23–T26: test_integracao.py/test_relatorio.py; JSON e referência inválidos,
+lote incompleto, HTML escapado, instruções tratadas como dados, fontes e envio MIME
+simulado. A conferência de escopo está em desempenho/complementar-20261118/.
+Os testes de prompt não equivalem a uma garantia sobre toda resposta futura da IA.
+
+Reprodução (ambiente com as dependências existentes)
+Na raiz de ssp_sp:
+python -B -m unittest discover -s tests -p "test_*.py" -q
+python -B tests/gerar_previa_complementar.py --corpus dev/desempenho/recuperacao/20261117
+O gerador bloqueia conexão de rede, simula o modelo e não importa SMTP.
+Sem --corpus, produz apenas a prévia sintética.
+
+Prévias e revisão manual
+dev/desempenho/complementar-20261118/previa-sintetica.{md,html,json}
+  11 candidatos sintéticos; cinco incluídos. Risco concreto com observação factual,
+  rotina excluída, concurso antes do curso e equipamento forense fora dos sensíveis.
+dev/desempenho/complementar-20261118/previa-amostra-oficial.{md,html,json}
+  15 registros oficiais preservados; seis incluídos. PDFs conferidos por SHA-256.
+  Decisões editoriais manuais de regressão, devolvidas por IA simulada através da
+  interface real de revisão. Não representa análise nova de toda a edição.
+  Concurso de 2.200 cargos antes do curso de 25 vagas; oito instrumentos e sete
+  municípios comprovados pelos registros; São Sebastião possui dois instrumentos.
+  O ato real dos 639 beneficiários trata de aposentadoria na última classe, distinto
+  do exemplo sintético de adicional durante licença de saúde. Escopo preservado.
+  Designações DA 109/2026 e DA 172/2026, cofres, advertências rotineiras e concurso
+  UNICAMP/FUNCAMP excluídos conforme evidências disponíveis na amostra.
+Resumos das prévias foram lidos para conferir concisão, estágio e abrangência;
+HTML/Markdown possuem o mesmo conteúdo e referências de origem preservadas.
+
+Limites e compatibilidade
+Markdown colado.md não foi localizado no checkout. Foram usados a especificação,
+fixtures sintéticas identificadas e registros oficiais locais, sem reconstruir o
+boletim recebido. Não foram revalidados os totais 21 e 3 da edição inteira.
+A amostra oficial depende dos PDFs/JSON preservados localmente; seus três testes
+são ignorados quando esse corpus não existe. Os demais testes são autocontidos.
+Prévias e corpus ficam no diretório de artefatos já ignorado pelo Git; o gerador e
+esta documentação permanecem no módulo para permitir reprodução.
+A revisão mantém a etapa existente e enriquece o contrato interno. Expressões de
+evidência são barreiras conservadoras; linguagem oficial não reconhecida pode
+exigir reparo e terminar em falha controlada. Não se relaxou a validação para
+forçar envio. Qualidade e duração de uma nova execução com API real não medidas.
+Os IDs de novas extrações incluem URL/páginas/cabeçalho; respostas antigas não
+devem ser reutilizadas contra os novos candidatos. Cache de PDFs é independente
+e permanece intacto. Nenhuma migração de banco ou mudança de API foi necessária.

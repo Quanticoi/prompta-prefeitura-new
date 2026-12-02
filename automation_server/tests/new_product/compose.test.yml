@@ -1,0 +1,53 @@
+services:
+  browser:
+    profiles: [ui-test]
+    build:
+      context: ../..
+      dockerfile: automation_server/deployment/services/product/Dockerfile
+      target: browser
+    image: prompta-source:local
+    network_mode: service:web
+    environment:
+      PRODUCT_DATABASE_URL: postgresql://product:${PRODUCT_DB_PASSWORD:?}@postgres/product
+    volumes: ["../tests/new_product:/test:ro"]
+    command: python /test/browser_acceptance.py
+  api:
+    environment:
+      PRODUCT_EMBEDDING_MODEL: lexical-test
+      GOOGLE_API_KEY: ""
+  index:
+    environment:
+      PRODUCT_EMBEDDING_MODEL: lexical-test
+      GOOGLE_API_KEY: ""
+  delivery:
+    environment:
+      PRODUCT_SMTP_HOST: capture
+      PRODUCT_SMTP_PORT: 1025
+      PRODUCT_SMTP_USER: ""
+      PRODUCT_SMTP_PASSWORD: ""
+  source:
+    networks: [default, catalog]
+    build:
+      context: ../..
+      dockerfile: automation_server/deployment/services/product/Dockerfile
+      target: product
+    image: prompta-product:local
+    volumes: ["../tests/new_product:/test:ro"]
+    environment:
+      PYTHONPATH: /test:/app:/app/src
+    command: celery -A fixture_worker worker -Q source --concurrency=1
+  editorial:
+    volumes: ["../tests/new_product:/test:ro"]
+    environment:
+      PYTHONPATH: /test:/app:/app/src
+    command: celery -A fixture_worker worker -Q editorial,resume --concurrency=1
+networks:
+  catalog:
+    ipam:
+      config:
+        - subnet: ${PRODUCT_TEST_CATALOG_SUBNET:-10.253.98.0/28}
+  default:
+    ipam:
+      config:
+        - subnet: ${PRODUCT_TEST_SUBNET:-10.253.96.0/24}
+

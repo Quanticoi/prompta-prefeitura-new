@@ -1,0 +1,38 @@
+Edição de referência de 18/11/2026
+
+A auditoria 20261118T225414430271 reproduz as contagens de todas as editorias
+da especificação. O replay usa candidatos e decisões gravados nessa execução.
+O teste de integração também reproduz as respostas dos lotes no entrypoint
+normal e captura o MIME entregue ao SMTP simulado.
+
+Editoria                          Antes  Depois
+Destaques                             3       3
+Sensíveis                             0       0
+Expulsões e processos                 3       3
+Governador e Casa Civil               0       0
+Gabinete                             16       1
+Polícia Civil                        25      12
+Polícia Militar                      12      12
+Técnico-Científica e Bombeiros        2       2
+Outros órgãos                         9       7
+Total                                70      40
+
+Dos 498 candidatos, 98 compunham o boletim anterior e 73 compõem a prévia.
+25 inclusões anteriores foram excluídas. Dos 73 mantidos, 12 mudaram de seção.
+A diferença entre 73 membros e 40 posições inclui os agregados disciplinares
+já existentes. A contagem de fontes ou de links não mede atos ou processos.
+
+Arquivos locais em dev/reestruturacao-20261118/homologacao-v2/ultimo:
+antes.txt, depois.txt, depois.html e rastreio.csv (uma linha por fato).
+
+Na pasta do módulo, regenerar com:
+python -X utf8 dev/conferir_consolidacao_v2.py dev/reestruturacao-20261118/auditoria-runtime/20261118T225414430271 dev/reestruturacao-20261118/homologacao-v2/ultimo
+No ambiente de dependências do módulo: python -m unittest discover -s tests
+
+Alterações principais: analise_unica.esquema/materializar e prompt para fatos
+adicionais, pautas_edicao.preparar_edicao para elegibilidade e destino,
+politica_editorial.consolidar/ranking para agrupar e ordenar a edição,
+relatorio_ssp.validar_decisoes_edicao/montar_boletim para cobertura, reserva
+de membros e rastreio. A regressão da edição de 17/11 usa corpus local e
+fixtures de classificação assistida. As respostas frescas do provedor e a
+entrega SMTP real estão fora desta homologação simulada.

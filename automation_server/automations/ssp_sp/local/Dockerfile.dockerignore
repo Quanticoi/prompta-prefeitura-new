@@ -1,0 +1,14 @@
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/.auth.env
+**/.venv/
+**/venv/
+.git/
+logs/
+runtime/
+deployment/credentials.json
+dev/
+automations/ssp_sp/tests/evidencias/
+automations/ssp_sp/dev/

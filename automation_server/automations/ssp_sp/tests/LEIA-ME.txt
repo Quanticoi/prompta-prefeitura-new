@@ -1,0 +1,106 @@
+VALIDAÇÃO LOCAL DO RELATÓRIO SSP
+
+Base e isolamento
+-----------------
+A branch development não continha automations/ssp_sp. Os cinco arquivos da
+implementação existente foram recuperados exclusivamente de origin/main,
+commit ffbd0358de6a271ae3b437acc268ad539492090f (última alteração SSP: f410200).
+Não houve troca de branch, merge, alteração de workflows, registro de automação
+ou ativação de agenda. regras_ssp.csv e requirements.txt permanecem idênticos
+à base. O filtro de captura e DESTINATARIOS foram preservados.
+
+Executar a partir da raiz do repositório, com as dependências já existentes:
+
+python -B -m unittest discover -s automation_server/automations/ssp_sp/tests -v
+python -B automation_server/automations/ssp_sp/tests/gerar_previa.py
+
+A suíte de integração requer pandas. Sem pandas, os testes de integração são
+marcados como ignorados, não como aprovados. Na implementação foram executados
+todos os testes, sem skips, em contêiner descartável com pandas já instalado,
+rede desativada e montagem do diretório SSP somente para leitura:
+
+docker run --rm --network none --entrypoint python -e PYTHONDONTWRITEBYTECODE=1 -v "${PWD}/automation_server/automations/ssp_sp:/ssp:ro" -w /ssp marista-app:compose -B -m unittest discover -s tests -v
+
+Essa imagem é apenas o ambiente local disponível de teste, não uma dependência
+da automação. Nenhuma imagem ou dependência compartilhada foi alterada.
+
+Cobertura automatizada
+---------------------
+- Contrato JSON, tipos, enums, IDs duplicados/desconhecidos/ausentes, evidência
+  literal, números e identificadores alfanuméricos, estágio de PL, decisões
+  disciplinares e ausência de impacto em itens comuns.
+- 35 candidatos completos; atos extensos segmentados com cobertura por parte,
+  consolidação antes de decisão editorial e bloqueio se a consolidação não
+  couber. Uma única tentativa de correção por resposta inválida.
+- Editais 238/239 do mesmo IPM: dois IDs e fontes, um processo; unidades de
+  contagem separadas para publicações, processos e atos de expulsão; fontes
+  repetidas não reduzem contagem; processo individualizado não volta a ser
+  contado como novo no agregado residual.
+- Limites do topo sem perda de tema sensível; escape de HTML; paridade de fatos,
+  totais e links entre texto e HTML; boletim vazio apenas após análise completa.
+- Nome completo/alias composto ou processo exato no monitoramento; lista inicial
+  vazia. O mecanismo não amplia captura nem usa sobrenome como confirmação.
+- Entrypoint real com pandas, APIs e SMTP simulados: precedência de destinatários,
+  assunto/fuso/modelo preservados, CSV com as cinco colunas antigas e MIME
+  alternative com text/plain antes de text/html.
+- Extração com spans simulados: títulos/separadores e primeira página ignorada
+  preservados; páginas físicas de início/fim carregadas em memória.
+- Erros de captura, download, extração, metadados, modelo e análise interrompida
+  não chegam ao SMTP. Redirecionamento não autorizado e URL expirada bloqueiam
+  download/entrega. URLs assinadas conhecidas são conferidas novamente ao renderizar.
+
+As fixtures editoriais descrevem decisões esperadas. Elas NÃO medem acurácia
+do Gemini e não comprovam resistência semântica a instruções maliciosas.
+A validação factual local é conservadora e não substitui revisão humana.
+
+Proveniência e URLs
+------------------
+Consulta somente de metadados públicos realizada na implementação para a edição
+2026-10-22, usando os endpoints já presentes no código:
+https://do-api-web-search.doe.sp.gov.br/v2/journals?date=2026-10-22
+Journal Executivo: ca96256b-6ca1-407f-866e-567ef9430123.
+As seções e o endpoint /v1/editions/url devolveram URLs HTTP no domínio oficial
+do-api-publication-pdf.doe.sp.gov.br para Atos Normativos, Atos de Pessoal e
+Atos de Gestão e Despesas. Nenhum PDF de produção foi baixado nessa consulta.
+O download valida cada redirecionamento contra a lista local de hosts, status
+HTTP e validade conhecida; novos hosts exigem comprovação antes de inclusão.
+
+Os UUIDs de /v1/editions/ são de EDIÇÃO/CADERNO. Não são identificadores de ato.
+Nenhum permalink de publicação foi inferido. Fontes são o PDF com #page=N
+quando a página física está disponível, explicitamente rotulado como fallback.
+As URLs em previas/ são ilustrativas; não são prova de abertura de fontes reais.
+
+Pendências de homologação (não declarar aceite integral)
+------------------------------------------------------
+- A13: abrir URLs e fragmentos em cliente de e-mail real; aceitar editorialmente
+  o fallback PDF. Não há promessa de permanência de URLs nem permalink de ato.
+- A17: validar leitura em clientes reais, desktop e celular. Os dois formatos
+  foram comparados automaticamente; nenhum e-mail foi enviado.
+- A18: comparar com o corpus completo de feedback, incluindo casos amarelos,
+  verdes e vermelhos, sem tratar ocorrências repetidas como fatos distintos.
+- Verificar extração e layout com PDFs originais representativos. Spans simulados
+  não comprovam a compatibilidade dos PDFs de produção.
+- Confirmar limites de extensão, separação destaques/sensíveis, editoria conjunta
+  PTC/Bombeiros e eventual cadastro aprovado de casos monitorados.
+
+Na validação inicial não houve chamada real ao Gemini nem envio SMTP.
+Os artefatos previas/boletim.html e previas/boletim.txt são apenas exemplos sintéticos.
+
+Regressão com dados reais — 13/11/2026
+------------------------------------
+verificar_pdfs_reais.py baixou os oito PDFs disponíveis da edição 2026-11-13.
+Os quatro cadernos SSP passaram na validação de tamanho/EOF/PyMuPDF:
+- Normativos: 13.533.176 bytes / 69 páginas.
+- Pessoal: 21.909.193 bytes / 167 páginas.
+- Gestão e Despesas: 39.780.708 bytes / 129 páginas.
+- Atos Legislativos e Parlamentares: 4.478.932 bytes / 20 páginas.
+Extração dos quatro: 2.608 publicações com 2.608 origens. Regras: 270 selecionadas.
+Uma sonda de Range em Pessoal retornou HTTP 200 e o PDF inteiro para ambas as
+faixas (0 e 1 MiB), demonstrando que esse endpoint não retomou o download.
+O downloader usa uma conexão por arquivo, serializa downloads e reinicia após
+queda, com até seis tentativas. Só publica o PDF após verificação completa.
+test_downloads.py cobre queda de conexão, timeout, tamanho incorreto, HTML,
+PDF truncado, resposta 206 inesperada, redirecionamento inválido e limpeza.
+verificar_fluxo_real_sem_envio.py usa Gemini real com SMTP substituído por
+captura em arquivo. As evidências locais ficam em evidencias/ (ignorado).
+Nenhum desses scripts acessa SMTP real ou dispara um job pela aplicação.

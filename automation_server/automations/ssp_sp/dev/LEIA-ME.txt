@@ -1,0 +1,167 @@
+TESTE DO DIARIO SSP COM EDICAO FIXA
+
+ESTADO ATUAL - AVALIACAO UNICA E ENVIO REAL CONFIRMADO - 18/11/2026 20:21
+Comparados os demais diarios sem altera-los; SSP passou a uma avaliacao
+editorial por contexto completo, sem a segunda revisao geral pelo Gemini.
+Execucao 20 pelo mesmo POST /runs/execute do botao: 3min14, exit 0,
+email_status=sucesso, SMTP para rui.lima@fsbholding.com.br.
+498 decisoes, 94 incluidos, 404 excluidos motivados, 60 topicos com fontes.
+67 geracoes reais; PDFs reutilizados com validacao, sem cache de respostas IA.
+209 testes passaram. Painel http://localhost:8084/runs/20 atualizado.
+Comparacao, limites e evidencias: reestruturacao-20261118/COMPARACAO.txt e
+reestruturacao-20261118/RESULTADO.txt. Outros diarios intactos; sem producao.
+As anotacoes abaixo sao historicas e descrevem versoes anteriores.
+
+FALSO BLOQUEIO CNJ CORRIGIDO NO PAINEL LOCAL - 18/11/2026
+Execucao da interface das 10:59 falhou em tres identificadores CNJ. O CSV trouxe
+"Processo nº1025829-47.2024.8.26.0576,em" e duas ocorrencias analogas.
+O tokenizador ignorava o inicio colado ao marcador nº e incorporava a palavra
+apos a virgula. separar_marcadores_numericos restaura somente esses separadores
+na comparacao; nao altera fonte, digitos, identificadores ou evidencias.
+As tres fontes completas do CSV reproduziram a falha com o codigo anterior e
+passaram no corrigido. Fragmentos, numeros alterados e sufixos continuam bloqueados.
+146 testes passaram, incluindo entrypoint com as tres grafias e SMTP simulado.
+CSV, codigo anterior e resultados: dev/desempenho/cnj-20261118/ (ignorado no Git).
+Painel local reconstruido, sem job ativo, incluindo os ajustes complementares.
+Hashes de relatorio, politica, selecao e prompt conferidos contra o checkout;
+health e login HTTP 200; /runs preserva redirecionamento para autenticacao.
+Sem chamada Gemini real, sem envio de email, commit, push ou deploy em producao.
+Essa verificacao corrige o bloqueio reproduzido, mas nao comprova uma nova
+execucao completa com respostas reais nem mede desempenho do processamento real.
+
+FALSO BLOQUEIO SEI CORRIGIDO E IMPLANTADO - 17/11/2026 A NOITE
+O texto extraido trouxe "SEInº 058.00028215/2026-31que". Validador agora separa
+o conectivo na comparacao, preservando fonte e rejeitando numeros diferentes.
+120 testes passaram. Fluxo completo de 17/11: 497 analisados, 57 incluidos,
+440 excluidos, 32 topicos. Auditoria HTML/texto/MIME aprovada; SMTP simulado.
+O item do SEI continua incluido, com evidencia literal e numero correto.
+Corpus: dev/desempenho/recuperacao/20261117, incluindo coleta-local.json,
+analises.json, preview.html/.txt/.eml, auditoria.json e regressao-sei.json.
+Primeira rodada teve timeout 504 em outro lote apos 103 chamadas reais;
+retomada do teste usou 100 respostas preservadas e 11 novas, exit 0, 208,357s.
+Esse tempo NAO representa desempenho fresco. Producao nao usa cache de IA.
+Painel atualizado; servicos, login e hash conferidos. Zero emails reais enviados.
+Replay deste corpus, a partir da raiz do repositorio:
+docker run --rm --network none --env-file automation_server/.env --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -u -B tests/verificar_fluxo_real_sem_envio.py dev/desempenho/recuperacao/20261117 --coleta-local --somente-cache
+O atalho testar.ps1 continua apontando para o corpus anterior de 16/11.
+
+RECUPERACAO DE DOWNLOADS - 17/11/2026 A NOITE
+Painel atualizado com tres rodadas de duas tentativas por caderno pendente.
+PDFs concluidos sao preservados; cache de uma hora com URL/SHA-256/integridade
+no volume runtime do painel. Sem renovacao de validade ao reutilizar.
+118 testes passaram. Corpus real em dev/desempenho/recuperacao/20261117:
+oito PDFs, duas quedas injetadas em Gestao, recuperacao somente do pendente;
+replay dos oito sem rede em1,1s;4.061publicacoes extraidas;nenhumaIA/SMTP.
+169,722s coleta/download;232,265s total com extracao. Nao inclui analise Gemini.
+Os quatro PDFs sao os cadernos analisados; a coleta continua com os oito existentes.
+Para repetir com falha injetada, usar pasta NOVA e tests/verificar_pdfs_reais.py
+2026-11-17 <pasta> --simular-queda --testar-cache.
+Ver local/LEIA-ME.txt para persistencia, TTL e limites do cache de producao.
+
+RETOMADA EM 17/11/2026
+O atalho testar.ps1 usa dev/desempenho/20261116 por padrao, onde estao as
+respostas dos lotes otimizados. Para escolher o corpus antigo, passe -Corpus edicoes.
+O parametro -Edicao continua selecionando a data fixa; nao consulta o DOE.
+A revisao agora pode rebaixar a prioridade de punicoes rotineiras para agrupamento,
+sem apagar os fatos nem suas fontes. O contrato mudou: caches de revisao anteriores
+precisam de uma passagem -Modo ajustes antes do replay offline desta versao.
+Valores R$ com espacos de extracao sao normalizados somente na apresentacao;
+textos-fonte, evidencias e digitos permanecem preservados.
+Baseline anterior aos ajustes: dev/desempenho/20261116/baseline-antes-ajustes-20261117.
+Essa pasta guarda os previews, analises, tempos e auditoria anteriores.
+Resultado final:112testes aprovados;439candidatos,54incluidos,26topicos;
+auditoriaHTML/texto/MIME aprovada. Revisao real final:225,871s,76cache+13novas.
+Replay final offline:71,738s,89cache,zeroAPI. TodosSMTPsimulado,nenhumemail.
+tempos-ajustes-final.json preserva a medicao da revisao real; tempos.json e o replay.
+Painel local atualizado,servicos saudaveis e login verificado em17/11,14:02.
+Esses tempos NAO comprovam3-4min de processamento fresco;aceite editorial pendente.
+
+OTIMIZACAO VALIDADA E IMPLANTADA (VIRADA 16/17 NOVEMBRO 2026)
+O filtro de palavras-chave continua selecionando os blocos integrais para a IA.
+Lotes maiores (ate12itens, respeitando tamanho) e ate4chamadas simultaneas reduzem
+a espera sequencial, preservando ordem, cobertura, validacao e revisao editorial.
+progresso_ssp.log registra chamadas, tempos e lotes concluidos durante a execucao.
+Rodada de desempenho com respostas novas e SMTPsimulado em dev/desempenho/20261116.
+Rodada final:589,727s/9min50s;89chamadas NOVAS;zero cache;zero emails reais.
+110testes passaram. Auditoria:439blocos,60incluidos,32topicos,HTML/texto/MIME coerentes.
+Tempo SEM download:nao representa3-4min nem garante prazo para outras edicoes.
+Reparos agora reenviam apenas itens invalidos, preservando os ja validados.
+Validacao reconhece BPAmb no cabecalho oficial e equivalencias de datas completas.
+Impacto opcional fora do formato e removido sem reescrever o resumo.
+Painel atualizado e acesso verificado. A selecao editorial segue para conferencia do usuario.
+Para repetir medicao fresca, com SMTPsimulado, a partir da raiz do repositorio:
+docker run --rm --env-file automation_server/.env --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -u -B tests/verificar_fluxo_real_sem_envio.py dev/desempenho/20261116 --coleta-local --sem-cache
+
+Edicao preservada: 16/11/2026.
+Pasta padrao: dev/desempenho/20261116, dentro de automations/ssp_sp.
+Os quatro PDFs sao os mesmos cadernos processados pelo SSP: Executivo
+(Normativos, Pessoal, Gestao e Despesas) e Legislativo (Atos Legislativos).
+coleta-local.json preserva data, URL, identificadores e SHA-256 de cada PDF.
+Arquivo ausente ou alterado interrompe o teste. Nao ha download nem consulta
+ao catalogo do DOE nesses modos. O fluxo de producao nao foi alterado.
+
+COMANDOS, A PARTIR DA RAIZ DO REPOSITORIO (PowerShell)
+
+1. Reproduzir o processamento sem rede:
+   .\automation_server\automations\ssp_sp\dev\testar.ps1
+
+   Reextrai os PDFs e aplica filtros, validacao, selecao e formatacao usando
+   respostas reais preservadas por hash do prompt/modelo/configuracao.
+   O container roda com --network none. Cache ausente faz o teste falhar;
+   ele nao chama o Gemini silenciosamente. Serve para testar codigo e formato,
+   NAO para medir velocidade nem estabilidade de uma nova resposta do modelo.
+
+2. Fazer nova analise do Gemini sobre os MESMOS PDFs:
+   .\automation_server\automations\ssp_sp\dev\testar.ps1 -Modo nova-analise
+
+   Nao baixa PDFs. Ignora o cache de respostas e consulta o Gemini real.
+   Esse modo continua sujeito ao tempo e ao custo das chamadas do modelo.
+   Aguarde o termino de outra execucao antes de usa-lo para evitar concorrencia.
+
+3. Conferir ajustes, consultando o modelo so onde necessario:
+   .\automation_server\automations\ssp_sp\dev\testar.ps1 -Modo ajustes
+
+   Reaproveita respostas quando prompt/modelo/configuracao sao identicos.
+   Se uma correcao exigir resposta diferente ou nova revisao de relevancia,
+   chama o Gemini apenas para essa parte. Nao baixa PDFs.
+
+TODOS OS MODOS
+- Nao enviam e-mail. SMTP e simulado, incluindo bloqueio de SMTP_SSL.
+- Mostram progresso no terminal; nao acionam o job do painel.
+- Usam a imagem Docker local existente e o .env existente, sem mudar credenciais.
+- Escrevem resultados na pasta da edicao; a proxima rodada substitui previews
+  e analises da pasta de teste. O corpus original em tests/evidencias e preservado.
+- Geram preview.html, preview.txt, preview.eml, candidatos.json, analises.json,
+  analises_preliminares.json e tempos.json (tempos e chamadas reais/cache).
+- A auditoria pode ser repetida com:
+   python -X utf8 -B automation_server/automations/ssp_sp/tests/auditar_relatorio_real.py automation_server/automations/ssp_sp/dev/desempenho/20261116
+
+RESULTADO OFFLINE DE 16/11/2026
+74,769s totais; 45,803s de extracao; 194 respostas reaproveitadas;
+zero chamadas Gemini; zero e-mails. 439 candidatos, 63 publicacoes selecionadas,
+35 topicos. Candidatos, analises e previews identicos aos da rodada preservada.
+Esse foi o resultado anterior a correcao local de pronunciamentos, preservado
+em tempos-offline-inicial.json. Relevancia editorial exige homologacao.
+
+CASO ISOLADO E CORRECAO IMPLANTADA EM 16/11/2026
+A execucao manual #5 terminou22:18 apos43min51s, sem email, bloqueada no ultimo
+candidato pela validacao de atribuicao de fala parlamentar. O log esta em
+execucao_painel_5.log. A versao local passou a identificar pronunciamentos pela
+origem DEBATES e colocar esse contexto no HTML/texto, sem depender de uma lista
+de verbos do resumo. Falas nao entram na contagem de processos do dia.
+101testes locais passaram. O candidato a02a7dd8 foi analisado isoladamente com
+respostas novas em69,8s/3chamadas, semSMTP. Previa em casos/a02a7dd8ceed.
+O script dev/testar_caso.py aceita prefixo de ID e analisa somente aquele candidato.
+Esta alteracao foi implantada no painel apos autorizacao do usuario.
+Build/up concluidos, servicos saudaveis e verificacao de login aprovada.
+Nenhuma automacao foi disparada pelo agente durante a implantacao.
+Conferencia completa com ajustes: 124,521s; 190 respostas reaproveitadas e
+3 chamadas novas ao Gemini. Auditoria aprovada: 439 candidatos, 63 publicacoes
+incluidas, 35 topicos, HTML/texto equivalentes e nenhum email enviado.
+Tempos dessa passagem preservados em tempos-ajustes.json.
+
+Os arquivos dev sao excluidos da imagem de producao pelo Dockerfile.dockerignore.
+O painel usa download + processamento com analise nova do Gemini.
+O replay offline final corrigido levou 73,710s, com 193 respostas reaproveitadas
+e zero chamadas Gemini. Esse tempo nao representa uma nova analise no painel.
+Otimizacao das chamadas Gemini e etapa separada do download.

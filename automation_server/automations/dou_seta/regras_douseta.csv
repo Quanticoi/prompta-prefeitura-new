@@ -1,0 +1,48 @@
+Termo;Forca;Categoria
+enel;25;crise
+investigação;18;crise
+investig;18;crise
+apuração;15;crise
+apura;15;crise
+auditoria;15;crise
+auditor;15;crise
+irregularidade;18;crise
+irregular;18;crise
+responsabilização;18;crise
+responsabil;18;crise
+sanção;18;crise
+sancao;18;crise
+penalidade;18;crise
+penalid;18;crise
+processo administrativo;16;crise
+processo administr;16;crise
+fiscalização;12;crise
+fiscaliza;12;crise
+agu;14;crise
+advocacia geral da união;14;crise
+cgu;14;crise
+controladoria geral da união;14;crise
+tcu;14;crise
+tribunal de contas da união;14;crise
+comissão;14;propositiva
+comiss;14;propositiva
+comitê;12;propositiva
+comite;12;propositiva
+grupo trabalho;15;propositiva
+força tarefa;15;propositiva
+forca tarefa;15;propositiva
+força-tarefa;15;propositiva
+forca-tarefa;15;propositiva
+instituir;12;propositiva
+designar;10;propositiva
+nomear;10;propositiva
+membros;8;propositiva
+férias;-12;neutra
+ferias;-12;neutra
+aposentadoria;-15;neutra
+licença;-10;neutra
+licenca;-10;neutra
+progressão;-12;neutra
+progressao;-12;neutra
+diárias;-10;neutra
+diarias;-10;neutra

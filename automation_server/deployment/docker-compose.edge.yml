@@ -1,0 +1,81 @@
+name: server-automacao
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: automacao-postgres
+    restart: ${RESTART_POLICY:-unless-stopped}
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASS:-secret}
+      POSTGRES_DB: ${DB_NAME:-automationdb}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - automacao-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-app} -d ${DB_NAME:-automationdb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: ../
+      dockerfile: deployment/services/dashboard/Dockerfile
+    container_name: automacao-dashboard
+    restart: ${RESTART_POLICY:-unless-stopped}
+    env_file:
+      - ../.env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://app:secret@postgres:5432/automationdb}
+      AUTOMATION_SERVER_PORT: ${AUTOMATION_SERVER_PORT:-8010}
+      AUTOMATION_UI_TIMEZONE: ${AUTOMATION_UI_TIMEZONE:-America/Sao_Paulo}
+    expose:
+      - "8010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../logs:/app/logs
+    networks:
+      - automacao-internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/health', timeout=3)"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ../
+      dockerfile: deployment/services/frontend/Dockerfile
+    container_name: automacao-frontend
+    restart: ${RESTART_POLICY:-unless-stopped}
+    expose:
+      - "80"
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    networks:
+      automacao-internal:
+      edge:
+        aliases:
+          - automacao-frontend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  postgres_data:
+
+networks:
+  automacao-internal:
+    driver: bridge
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:-edge-proxy}

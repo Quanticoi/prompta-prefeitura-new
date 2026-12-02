@@ -1,0 +1,29 @@
+# ============================================================
+# GUARDRAILS DE LINGUAGEM — Regras de negócio editoriais
+# Aplicadas a todas as respostas geradas pelos diários.
+#
+# Para adicionar uma nova regra, basta incluir um novo item
+# na lista abaixo seguindo o mesmo padrão.
+# ============================================================
+
+rules:
+
+  - id: sem_milionario_bilionario
+    description: >
+      Nunca usar termos vagos de grandeza como "milionário" ou "bilionário".
+      Sempre expressar valores monetários de forma absoluta.
+    type: forbidden_terms
+    terms:
+      - milionário
+      - milionária
+      - milionários
+      - milionárias
+      - bilionário
+      - bilionária
+      - bilionários
+      - bilionárias
+    replacement: "[especificar valor absoluto]"
+    prompt_instruction: >
+      Nunca use os termos "milionário", "bilionária", "bilionários" ou similares
+      para descrever valores. Sempre expresse os valores de forma absoluta
+      (exemplos: R$ 1 milhão, R$ 500 milhões, R$ 2 bilhões).

@@ -1,0 +1,10 @@
+app_name: automation-server
+environment: development
+timezone_display: America/Sao_Paulo
+
+database:
+  url: ${DATABASE_URL}
+
+dashboard:
+  host: ${AUTOMATION_SERVER_HOST}
+  port: ${AUTOMATION_SERVER_PORT}

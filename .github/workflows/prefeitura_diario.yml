@@ -1,0 +1,52 @@
+# Nome do fluxo de trabalho
+name: Prefeitura de SP
+
+on:
+  schedule:
+    # Roda de segunda a sexta-feira às 09:00 (horário de Brasília = 12:00 UTC)
+    - cron: '0 12 * * 1-5'
+  # Gatilho manual
+  workflow_dispatch:
+
+jobs:
+  rodar-analise-diario:
+    # Máquina virtual
+    # O agendador do produto encaminha o boletim para revisão humana.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+
+    # Etapas do trabalho
+    steps:
+      # 1. Baixar o código
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      # 2. Configurar Python
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      # 3. Instalar dependências a partir do requirements.txt
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r diario_oficial_pref/requirements.txt
+          playwright install chromium
+
+      # 4. Baixar modelos de NLP
+      - name: Baixar modelos de NLP (NLTK e spaCy)
+        run: |
+          python -m nltk.downloader punkt
+          python -m nltk.downloader stopwords
+          pip install https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.7.0/pt_core_news_sm-3.7.0-py3-none-any.whl
+
+      # 5. Executar o script principal usando os secrets do GitHub
+      - name: Executar o script de análise do Diário Oficial
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PREFEITURA_USER: ${{ secrets.PREFEITURA_USER }}
+          PREFEITURA_PASSWORD: ${{ secrets.PREFEITURA_PASSWORD }}
+        run: python diario_oficial_pref/rodagem_DO_sp.py

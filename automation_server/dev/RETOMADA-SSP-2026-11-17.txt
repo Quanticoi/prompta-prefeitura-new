@@ -1,0 +1,302 @@
+SSP-SP — EXECUÇÃO REAL #9 CONCLUÍDA COM ENVIO — 17/11/2026 23:44
+ESTE BLOCO PREVALECE SOBRE O HISTÓRICO ABAIXO.
+O usuário autorizou expressamente teste ponta a ponta pelo fluxo do botão/API
+e envio real para conferir o resultado no próprio e-mail.
+Ao verificar o estado, a execução manual #9 já estava ativa desde 23:21:27.
+Foi acompanhada via GET autenticado /api/runs/9 e progresso_ssp.log até terminar.
+Não houve novo POST/disparo, para não duplicar a execução e o e-mail já em curso.
+
+RESULTADO REAL
+- Início:17/11/2026 23:21:27; fim:23:44:38 (America/Sao_Paulo).
+- Status success; exit 0; email_status sucesso, confirmados pela API e pelo log.
+- SMTP real confirmou envio para rui.lima@fsbholding.com.br às 23:44:38.
+- 497 blocos selecionados;64 lotes editoriais e10 revisões aprovados;111 chamadas Gemini.
+- Sem mocks, cache de respostas de teste ou reaproveitamento do preview anterior.
+- O falso bloqueio do SEI não se repetiu; nenhuma alteração de código nesta etapa.
+
+TEMPO MEDIDO
+Total:1.390,765s (23min11s). Coleta/extração/preparo:399,353s (6min39s), com
+quedas de download recuperadas; preparação sequencial dos atos extensos:438,624s
+(7min19s); análise dos lotes:455,969s (7min36s); revisão/montagem:93s;SMTP:3,642s.
+O painel parecia parado porque o runner usa capture_output e só publica o log e
+a duração ao final. A execução interna avançava; o progresso foi conferido ao vivo.
+Não houve mudança no runner compartilhado nem reinício do serviço durante o job.
+O envio completo está confirmado, mas a meta de 3–4 minutos não foi alcançada.
+O usuário confirmou que o e-mail chegou e solicitou commit para novo teste local
+pela interface. A caixa postal não foi acessada pelo agente.
+
+EVIDÊNCIAS
+Pasta automations/ssp_sp/dev/desempenho/recuperacao/20261117:
+execucao-painel-9.json e .log (retorno da API), progresso-painel-9.log (horários),
+tempos-painel-9.json (etapas). Logs locais ignorados pelo Git, histórico atualizado.
+Detalhes disponíveis no painel http://localhost:8084/runs/9.
+
+HISTÓRICO — FALSO BLOQUEIO SEI CORRIGIDO E IMPLANTADO — 17/11/2026 À NOITE
+ESTE BLOCO PREVALECE SOBRE O HISTÓRICO ABAIXO.
+
+CAUSA COMPROVADA
+A execução manual de 21:14–21:31 reutilizou os oito PDFs, selecionou 497 blocos,
+mas falhou no candidato 12d02234e0f40885dec99994a946345d08c8c8cf4cf428a5b818b7af2c9988ee.
+O número 058.00028215/2026-31 existe na fonte, extraído como
+"Processo SEInº 058.00028215/2026-31que poderá ser acessado".
+O tokenizador incorporava "que" ao identificador e rejeitava o número correto.
+Não foi demonstrado número inventado pelo Gemini neste erro.
+
+CORREÇÃO E PROVAS
+- relatorio_ssp.py separa o conectivo apenas durante comparação, exigindo
+  contexto SEI, formato completo e palavra "que" inteira. Fonte, evidência,
+  IDs e dígitos não são alterados. A mudança afeta um dos 497 blocos desta edição.
+- 120 testes passaram. Regressão aceita o SEI real, preserva a evidência e
+  rejeita dígitos alterados, extensões numéricas, sufixos arbitrários e falta
+  de contexto SEI. regressao-sei.json registra a prova sobre o CSV real.
+- Fluxo completo com os PDFs de 17/11, Gemini real e SMTP simulado concluído.
+  Todos os 64 lotes editoriais e 10 lotes de revisão passaram; exit 0.
+- Auditoria: 497 analisados, 57 incluídos, 440 excluídos, 32 tópicos; cobertura
+  integral dos IDs, agrupamentos e igualdade entre HTML/texto/MIME aprovados.
+  O item problemático permanece incluído no grupo de movimentações da PC,
+  com SEI correto e evidência literal. Nenhum item foi descartado para liberar envio.
+- Primeira passagem fresca: 1.447,747s, 103 chamadas reais. O SEI passou na primeira
+  resposta; outro lote (62) esgotou três tentativas, 504 Deadline Exceeded.
+- Retomada do TESTE: 100 respostas reais preservadas + 11 chamadas novas
+  (uma análise pendente e dez revisões), 208,357s, sucesso. Extração 59,582s;
+  análise 43,490s; revisão 78,058s. Não é medição fresca de 3–4 minutos.
+- O cache de respostas é do harness de teste, não da produção. Timeouts do
+  provedor continuam possíveis. Nenhum bypass factual ou entrega parcial adicionado.
+- Harness agora registra o prompt antes da chamada para diagnóstico de timeout.
+
+IMPLANTAÇÃO E RETOMADA
+Imagem ativa: sha256:4826639d0d10dd53fcd59e709db4920db336164b90c6fcedd2c69871261ac994.
+SHA-256 relatorio_ssp.py local e no painel:
+540d47528546b9770666177514ae2bfd25c11771dc4bf9674c5788ca08159720.
+Build/up concluídos após confirmar zero execuções ativas. Três serviços healthy.
+Login, administração, SSP, proteção de origem e logout verificados.
+Painel: http://localhost:8084/runs. Nenhuma automação ou e-mail real disparado.
+Evidências locais ignoradas pelo Git em automations/ssp_sp/dev/desempenho/recuperacao/20261117:
+coleta-local.json, candidatos.json, analises_preliminares.json, analises.json,
+preview.html/.txt/.eml, auditoria.json, regressao-sei.json, cache-modelo,
+tempos-primeira-validacao-sei.json (falha 504) e tempos.json (retomada concluída).
+Para reproduzir sem rede/SMTP: usar tests/verificar_fluxo_real_sem_envio.py com
+essa pasta, --coleta-local --somente-cache, em Docker --network none.
+O atalho dev/testar.ps1 mantém o corpus anterior de 16/11; não aponta para esta
+pasta aninhada de recuperação. Conferência editorial humana permanece disponível
+na prévia; não houve envio SMTP real neste teste. Sem commit/push; .env preservado.
+
+HISTÓRICO — RECUPERAÇÃO DE DOWNLOADS CORRIGIDA E IMPLANTADA — 17/11/2026 À NOITE
+ESTE BLOCO PREVALECE SOBRE O HISTÓRICO ABAIXO.
+Após o usuário pedir uma solução, foi alterado o fluxo local SSP e aplicado ao painel.
+
+CORREÇÃO
+- Três rodadas, duas tentativas por caderno pendente (até seis no total), espera
+  de 30s/60s entre rodadas. PDFs concluídos não voltam às rodadas seguintes.
+- Nova sessão/conexão após falha; arquivos temporários únicos; nenhuma concatenação
+  de respostas HTTP 200. Validação de tamanho, assinatura, EOF e PDF sem reparos.
+- Cache de uma hora para a mesma URL oficial de edição com UUID, consultada no
+  catálogo a cada execução. Manifesto inclui URL, tamanho, SHA-256 e hora original
+  de conclusão. Reutilização exige hash e integridade; não estende a validade.
+- Cache vencido, alterado, com outra URL ou sem manifesto exige novo download.
+  O TTL limita reutilização se a origem mudar o conteúdo mantendo o mesmo UUID;
+  não equivale a revalidação remota por ETag, ausente na origem sondada.
+- SSP_DOWNLOAD_DIR no Compose local aponta para /app/runtime/ssp_sp/downloads,
+  no volume runtime existente. Fora desse Compose, padrão diarios_do_dia mantido.
+- Log informa caderno, rodada, tentativa, bytes e tempo; falha final identifica
+  os pendentes. Relatório incompleto continua bloqueado. Core/runner inalterados.
+
+PROVAS
+- 118 testes sem rede passaram, incluindo queda, nova sessão, recuperação só dos
+  pendentes, ordem, cache íntegro, adulteração de mesmo tamanho, vencimento, origem
+  diferente, ausência de manifesto e bloqueio de coleção incompleta.
+- Teste REAL com oito PDFs de 17/11: recuperou uma queda natural de Normativos.
+  Injetadas duas quedas após 65.536 bytes reais em Gestão. Sete PDFs concluíram
+  na primeira rodada; apenas Gestão voltou na segunda e concluiu em 49,0s.
+- Download/coleta com falhas e espera: 169,722s. Oito PDFs reabertos com rede
+  bloqueada em 1,1s. Extração dos quatro cadernos SSP: 4.061 publicações/origens.
+  Total do teste (download + verificação do cache + extração): 232,265s.
+- Evidências: automations/ssp_sp/dev/desempenho/recuperacao/20261117/resultado.json,
+  PDFs, manifestos .download.json e extracao.csv; todos locais e ignorados pelo Git.
+- Os oito PDFs e manifestos foram copiados ao volume runtime, mantendo validade
+  original. Após recriar o dashboard, o cache foi novamente usado sem rede.
+- Build/up concluídos; três serviços saudáveis. Login, rotas, API sem sessão,
+  senha inválida, Origin e logout verificados. Hashes da imagem conferem com o código.
+- Imagem ativa: sha256:e030edcb0220db823b55caa176fa49ca913db8d5b86675d324e0b7511ca18f56.
+- Painel: http://localhost:8084/runs. Nenhum job ou e-mail disparado pelo agente.
+  Nenhuma chamada Gemini nesta validação de download. Agendamento desativado.
+
+LIMITES / RETOMADA
+O cliente agora recupera quedas sem desperdiçar PDFs concluídos. Indisponibilidade
+persistente da origem ainda pode esgotar as tentativas; não prometer conexão infalível.
+A análise Gemini e o envio completos da edição 17/11 ainda não foram validados.
+232,265s mede coleta e extração com falhas simuladas, não o fluxo completo com IA.
+Para repetir o teste real, usar pasta nova com tests/verificar_pdfs_reais.py
+2026-11-17 <pasta> --simular-queda --testar-cache. SMTP/SMTP_SSL ficam bloqueados.
+Não alterar o horário dos manifestos para prolongar cache nem usar PDF sem proveniência.
+Alterações salvas no workspace, sem commit/push. .env/.env.example preservados.
+
+HISTÓRICO — DIAGNÓSTICO DA EXECUÇÃO MANUAL #7 — 17/11/2026 À NOITE
+ESTE BLOCO PREVALECE SOBRE O ESTADO ANTERIOR ABAIXO.
+
+O teste do usuário, 18:24:53–18:35:25 (America/Sao_Paulo), terminou com exit 1.
+O PDF de Gestão e Despesas (80.359.477 bytes) sofreu interrupções nas seis
+tentativas. Outros cadernos também tiveram quedas, mas concluíram. Os downloads
+consumiram cerca de 10min30s. A análise Gemini não iniciou e nenhum e-mail saiu.
+Consulta ao banco confirmou #7 failed e #6 success; nenhuma execução ativa naquele momento.
+
+DIAGNÓSTICO REAL REALIZADO
+- HTTP redireciona para HTTPS. O servidor responde 200 com Content-Length 80359477.
+- Range bytes=1048576-1114111 também retornou 200 e o início do PDF inteiro,
+  sem Content-Range. Não há retomada comprovada nesta origem.
+- Teste isolado com o MESMO downloader da imagem: primeira tentativa concluída
+  em 58,788s, 80.359.477 bytes, 247 páginas; PDF validado sem reparos.
+- SHA-256: 2b0ce200d84e2b7e27aea0bc86566ced03fce36aa60010cbc52d57eba4b40197.
+- Resultado compatível com instabilidade da transferência. Não foi possível
+  atribuir a causa ao servidor DOE, intermediário ou rede. Não declarar causa
+  corrigida nem garantir sucesso de uma nova execução completa.
+
+ESTADO E EVIDÊNCIAS
+PDF e métricas preservados em automations/ssp_sp/dev/desempenho/20261117/
+gestao-baseline.pdf e gestao-baseline.json. Confirmados após interrupção da sessão.
+O log original permanece no container: /app/logs/dashboard/ssp_sp_20261117_212453_7.log;
+a cópia local planejada não foi concluída antes da interrupção.
+tests/diagnosticar_download.py agora aceita o nome do caderno como segundo argumento
+e compara HTTP/HTTPS/Range. Novo tests/verificar_download_real.py mede um PDF,
+registra tamanho/hash/páginas/tempo e retorna exit 1 se o download falhar.
+Esses diagnósticos não chamam IA nem SMTP. Não houve mudança no downloader,
+modelo, infraestrutura, imagem ativa ou envio. Nenhum job foi disparado pelo agente.
+A execução completa da edição de 17/11 segue pendente. O sucesso isolado confirma
+somente que o caderno voltou a baixar naquele teste. As pendências abaixo permanecem.
+
+HISTÓRICO — RETOMADA CONCLUÍDA EM 17/11/2026, 14:02 (America/Sao_Paulo)
+ESTE BLOCO PREVALECE SOBRE O REGISTRO ANTERIOR ABAIXO.
+
+AJUSTES E TESTES DESTA SESSÃO
+- Revisão editorial distingue designação de gestor da aquisição citada no contrato,
+  consumíveis de capacidade nova e promoção individual de ampliação de efetivo.
+- Novo campo interno manter_prioridade permite encaminhar suspensão rotineira ao
+  agrupamento, preservando fatos, evidências e vínculo ao processo já individualizado.
+  O contrato editorial final e as interfaces compartilhadas não mudaram.
+- Comentários genéricos e formulações que presumem dano de condutas investigadas
+  são removidos; o resumo factual permanece intacto.
+- Valores R$ com espaços de extração são formatados apenas na apresentação:
+  R$ 4.429.90 5,92 -> R$ 4.429.905,92. Evidências e dígitos não são alterados.
+- dev/testar.ps1 usa desempenho como corpus padrão; -Corpus edicoes acessa o antigo.
+  Nova revisão exige cache do contrato atual; nenhuma chamada silenciosa no offline.
+- 112 testes passaram na imagem final, sem rede e sem skips. Diff sem erros.
+- Duas revisões reais foram executadas, cada uma com 76 respostas reaproveitadas e
+  13 chamadas novas. Primeira: 162,789s. Final: 225,871s (revisão 157,041s;
+  um lote demorou 107,6s). A análise inicial permaneceu idêntica e em cache.
+- Replay final com --network none: 71,738s, 89 respostas em cache, zero chamadas novas.
+- Auditoria final: 439 candidatos/análises, 54 incluídos, 385 excluídos, 26 tópicos;
+  HTML/texto/MIME coerentes. Hash de candidatos idêntico ao baseline anterior.
+- Casos conferidos: gestor jammer e consumíveis excluídos; promoção individual
+  excluída; suspensão repetida agrupada sem recontar processo; valor normalizado;
+  nenhum comentário de interpretação remanescente nesta prévia.
+
+PAINEL LOCAL ATUALIZADO
+Os três serviços estavam parados; foram iniciados após os testes, preservando volumes.
+http://localhost:8084/runs — dashboard, frontend e postgres saudáveis.
+Login, senha inválida, rotas protegidas, API sem sessão, Origin e logout aprovados.
+Arquivos do container conferem por SHA-256 com os testados.
+Imagem ativa: sha256:3bc2d679f6f9d0b31d08d0132f217b23b41e4305962374ac358a6146c9c0a841.
+Nenhum job do painel disparado. Nenhum e-mail enviado. Agendamento local desativado.
+.env e .env.example permaneceram com suas alterações preexistentes, sem edição.
+Código/documentação salvos no workspace; esta retomada não criou commit nem push.
+
+ARTEFATOS E PRÓXIMOS PASSOS
+Corpus: automations/ssp_sp/dev/desempenho/20261116/.
+preview.html, preview.txt, preview.eml e auditoria.json são os resultados finais.
+tempos-ajustes-final.json registra a revisão real; tempos.json registra o replay.
+baseline-antes-ajustes-20261117/ conserva análises, prévias, auditoria e tempos antigos.
+O cache atual permite executar dev/testar.ps1 sem argumentos, totalmente offline.
+Permanecem: aceite editorial pelo usuário, conferência em cliente de e-mail e
+medição de execução fresca incluindo downloads. A meta de 3–4 minutos NÃO está
+comprovada: os tempos desta sessão reutilizam a análise inicial. O último teste
+inteiramente sem cache continua sendo o anterior de 589,727s, sem download.
+Não abrir frente de links, cortar blocos ou alterar runner/scheduler para acelerar.
+Não enviar novo e-mail automaticamente; o usuário pode testar manualmente o painel.
+
+HISTÓRICO — PONTO DE RETOMADA ANTERIOR
+Registrado em 17/11/2026, ao encerrar o trabalho solicitado pelo usuário.
+
+ESCOPO CONFIRMADO
+Palavras-chave filtram os blocos; os blocos selecionados seguem para a IA.
+A IA avalia o contexto e organiza um boletim curto conforme espec-ssp.md.
+Preservar os textos selecionados, a cobertura, as editorias e os agrupamentos.
+Referências editoriais: Informações Diário Oficial SSP – Prompta; Feedback
+22/10 a 29/10; reunião de 29/10/2026. Governo SP/RJ são comparações técnicas,
+não a referência editorial declarada. Não abrir uma frente de links de atos.
+Implementação/testes restritos a automations/ssp_sp; não alterar outros diários,
+core, scheduler, banco, autenticação ou dependências compartilhadas.
+
+ESTADO ENTREGUE
+Painel local http://localhost:8084/runs atualizado; serviços saudáveis e login
+verificado. Imagem ativa:
+sha256:4ac1410e788b9a44ee03b65b29598e66979bf25cbf4bbc0c3c81eb0b8c6f1d6c
+Última execução manual observada: #6, iniciada pelo usuário em 16/11 22:52:37,
+concluída 23:39:23, exit 0, envio SMTP confirmado para rui.lima@fsbholding.com.br.
+Durou 46min46s e fez 190 chamadas Gemini; rodou ANTES da otimização de desempenho.
+Nenhuma nova execução do painel ou mensagem foi disparada pelo agente depois disso.
+
+ALTERAÇÕES SALVAS
+- Lotes até 12 itens/96 mil caracteres, até quatro chamadas simultâneas.
+- Ordem e cobertura finais preservadas; falha impede relatório parcial.
+- Reparo somente dos itens inválidos; itens aprovados não voltam ao modelo.
+- Clientes Gemini por thread, contadores protegidos e progresso_ssp.log local.
+- Reconhecimento do Batalhão de Polícia Ambiental na hierarquia oficial da PM.
+- Equivalências comprovadas entre datas numéricas e por extenso.
+- Remoção de impacto opcional fora do formato, sem reescrever o resumo.
+- Pronunciamentos parlamentares recebem contexto da fonte no HTML/texto.
+
+VALIDAÇÃO MAIS RECENTE
+110 testes locais passaram. Teste completo com os quatro PDFs preservados de
+16/11, Gemini real, zero cache e SMTP simulado: 589,727s (9min50s), 89 chamadas.
+Extração:44,664s; análise:434,341s; revisão:87,748s. NÃO inclui download.
+439 blocos idênticos ao corpus anterior; auditoria automática aprovada:
+439 analisados, 60 incluídos, 379 excluídos, 32 tópicos, HTML/texto/MIME coerentes.
+Isso NÃO comprova meta de 3–4 minutos nem equivale a homologação editorial.
+
+PENDÊNCIAS PARA A PRÓXIMA SESSÃO
+1. Avaliar com o usuário o e-mail recebido e a seleção editorial contra o escopo.
+   Na prévia otimizada ainda há pontos para conferir: designação de gestor de
+   contrato para jammer incluída apesar da regra sobre rotina; repetição de
+   penalidades da PC entre itens; impactos genéricos; valor monetário com espaço
+   interno proveniente da extração. Auditoria automática não resolveu esses casos.
+2. Medir uma execução manual do painel JÁ OTIMIZADO, incluindo download e envio,
+   quando o usuário decidir testar. #6 não é prova dessa versão. Não enviar novo
+   e-mail automaticamente. Agora o painel consulta a edição corrente, não 16/11.
+3. Desempenho: ainda não atingimos 3–4 minutos. Avaliar custo de geração/revisão,
+   tamanho dos lotes e limites da API com medição; não cortar blocos para acelerar.
+4. Progresso: o arquivo local registra andamento, mas o runner compartilhado só
+   publica stdout no painel ao terminar. Não alterar esse runner sem rever escopo.
+5. O atalho dev/testar.ps1 aponta para dev/edicoes; o cache antigo desse diretório
+   pode não cobrir os novos lotes. Para replay da versão final, usar explicitamente
+   dev/desempenho/20261116. Ajustar/documentar o atalho em uma próxima alteração.
+6. Conferir apresentação e fontes no cliente de e-mail; aceite editorial permanece
+   com o usuário. Não considerar o teste automático como aprovação integral.
+
+ARQUIVOS PARA RETOMAR
+- Histórico completo: automation_server/dev/STATUS-SSP-RETOMADA.txt.
+- Especificação: automation_server/dev/espec-ssp.md.
+- Módulo: automation_server/automations/ssp_sp/.
+- Corpus final local: automations/ssp_sp/dev/desempenho/20261116/.
+  Contém PDFs, coleta-local.json, candidatos/analises, cache-modelo, preview.html,
+  preview.txt, preview.eml, tempos.json, auditoria.json e progresso_ssp.log.
+- Corpus anterior/logs #5 e #6: automations/ssp_sp/dev/edicoes/20261116/.
+- Os corpora, respostas, PDFs e credenciais NÃO entram no Git. Permanecem no disco;
+  o commit preserva código, testes e documentação, não é backup dos dados locais.
+- .env e .env.example já tinham alterações locais e ficam fora deste commit.
+
+COMANDOS A PARTIR DA RAIZ DO REPOSITÓRIO
+Testes sem rede e sem e-mail:
+docker run --rm --network none --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -B -m unittest discover -s tests -p "test_*.py" -q
+
+Auditoria dos artefatos finais, sem API/SMTP:
+python -X utf8 -B automation_server/automations/ssp_sp/tests/auditar_relatorio_real.py automation_server/automations/ssp_sp/dev/desempenho/20261116
+
+Replay offline da versão final, sem nova análise nem envio:
+docker run --rm --network none --env-file automation_server/.env --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -u -B tests/verificar_fluxo_real_sem_envio.py dev/desempenho/20261116 --coleta-local --somente-cache
+
+Nova medição real: mesmo comando acima, sem --network none e substituindo
+--somente-cache por --sem-cache. Consome API; mantém SMTP simulado. Não confundir
+o tempo do replay com o tempo de respostas novas.
+
+Reconstrução em outra máquina: seguir local/LEIA-ME.txt e executar prepare_base.py
+antes do build. .base e .auth.env são locais, ignorados pelo Git.

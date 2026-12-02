@@ -1,0 +1,17 @@
+**
+!automation_server/
+!automation_server/src/
+!automation_server/src/**
+!automation_server/core/
+!automation_server/core/*.py
+!automation_server/automations/
+!automation_server/automations/*/
+!automation_server/automations/*/*.csv
+!automation_server/automations/*/parser_atos.py
+!automation_server/automations/ssp_sp/*.py
+!automation_server/automations/ssp_sp/*.txt
+!.github/
+!.github/workflows/
+!.github/workflows/*.yml
+**/__pycache__/
+

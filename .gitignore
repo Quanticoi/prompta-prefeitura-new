@@ -1,0 +1,42 @@
+# Configurações locais e dependências geradas
+.env
+.env.local
+.env.development
+.env.production
+credentials.json
+node_modules/
+
+# Ignorar logs
+*.log
+
+# Ignorar arquivos temporários
+*.tmp
+*.temp
+
+# Ignorar PDFs baixados
+*.pdf
+
+# Ignorar arquivos do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Pacote de migração com histórico do repositório anterior
+/automation_server/dev/new-product.zip

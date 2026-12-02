@@ -1,0 +1,24 @@
+{
+  "editorias": {
+    "governador_casa_civil": "Governador e Casa Civil",
+    "ssp_gabinete": "SSP – Gabinete",
+    "policia_civil": "Polícia Civil",
+    "policia_militar": "Polícia Militar",
+    "policia_tecnico_cientifica_bombeiros": "Polícia Técnico-Científica e Bombeiros",
+    "outros_orgaos_poderes": "Outros órgãos e poderes"
+  },
+  "resumo_alvo": 280,
+  "resumo_max": 450,
+  "impacto_max": 180,
+  "max_destaques": 3,
+  "max_sensiveis": 3,
+  "orcamento_caracteres": 96000,
+  "orcamento_consolidado_caracteres": 256000,
+  "reserva_saida_caracteres": 24000,
+  "reserva_correcao_caracteres": 1500,
+  "orcamento_reparo_adicional_caracteres": 16000,
+  "max_candidatos_lote": 12,
+  "chamadas_simultaneas": 4,
+  "hosts_pdf": ["doe.sp.gov.br", "www.doe.sp.gov.br", "do-api-publication-pdf.doe.sp.gov.br"],
+  "casos_monitorados": []
+}

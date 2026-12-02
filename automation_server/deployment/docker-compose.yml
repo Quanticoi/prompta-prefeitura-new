@@ -1,0 +1,78 @@
+services:
+  postgres:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASS:-secre}
+      POSTGRES_DB: ${DB_NAME:-automationdb}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: ${RESTART_POLICY:-unless-stopped}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-app}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: ../
+      dockerfile: deployment/services/dashboard/Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://app:secret@postgres:5432/automationdb}
+      ENABLE_EMBEDDED_SCHEDULER: "false"
+    restart: ${RESTART_POLICY:-unless-stopped}
+    ports:
+      - "${AUTOMATION_SERVER_PORT:-8010}:8010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/health', timeout=3)"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+    volumes:
+      - ../logs:/app/logs
+
+  scheduler:
+    build:
+      context: ../
+      dockerfile: deployment/services/dashboard/Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://app:secret@postgres:5432/automationdb}
+      ENABLE_EMBEDDED_SCHEDULER: "false"
+    restart: ${RESTART_POLICY:-unless-stopped}
+    command: ["python", "-m", "core.scheduler_service"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../logs:/app/logs
+
+  frontend:
+    build:
+      context: ../
+      dockerfile: deployment/services/frontend/Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-8084}:80"
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  postgres_data:
+    name: deployment_postgres_data

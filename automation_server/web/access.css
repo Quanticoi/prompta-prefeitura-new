@@ -1,0 +1,443 @@
+.access {
+  --ink: #143b36;
+  --accent: #27786c;
+  --paper: #f8f7f1;
+  --line: #cccec2;
+  min-height: 100svh;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0 clamp(24px, 6vw, 108px) 34px;
+  font:
+    400 16px/1.5 "DM Sans Variable",
+    system-ui,
+    sans-serif;
+}
+.access-head,
+.access-main,
+.access-guide {
+  max-width: 1512px;
+  margin-inline: auto;
+}
+.access-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  min-height: 92px;
+}
+.access a {
+  text-decoration: none;
+  color: inherit;
+}
+.access-brand {
+  font-size: 35px;
+  font-weight: 700;
+  letter-spacing: -2.6px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.access-mark {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  transform: skewY(-13deg);
+  margin-right: 10px;
+}
+.access-mark i {
+  display: block;
+  width: 5px;
+  height: 18px;
+  background: currentColor;
+}
+.access-mark i:nth-child(2) {
+  height: 25px;
+}
+.access-mark i:last-child {
+  height: 31px;
+}
+.brand-dot {
+  color: var(--accent);
+}
+.access-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}
+.access-descriptor,
+.access-nav {
+  font-size: 14px;
+  font-weight: 520;
+}
+.access-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+}
+.access-nav:hover,
+.access-textbutton:hover {
+  text-decoration: underline;
+}
+.access-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 86px);
+  padding: clamp(34px, 5vh, 74px) 0;
+}
+.access-copy {
+  min-width: 0;
+}
+.access-kicker {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 11px;
+  color: #3c625a;
+  margin: 0 0 28px;
+}
+.access-kicker:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: #40887a;
+}
+.access h1 {
+  font:
+    400 clamp(64px, 6.45vw, 112px) / 0.98 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.044em;
+  margin: 0;
+}
+.access h1 em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.access-intro {
+  max-width: 43ch;
+  margin: 28px 0 33px;
+  color: #455b55;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.55;
+}
+.access .access-cta {
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 20px;
+  min-height: 50px;
+}
+.access .access-cta:hover {
+  background: #20564e;
+}
+.access-cta span {
+  font-size: 20px;
+  line-height: 1;
+}
+.access-photo {
+  align-self: stretch;
+  overflow: hidden;
+  position: relative;
+  min-height: 400px;
+  height: clamp(440px, 59vh, 710px);
+  border-radius: 3px;
+  background: #165651;
+}
+.access-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  display: block;
+}
+.access-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+  gap: 24px;
+}
+.access-feature {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+.access-feature + .access-feature {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(15px, 2.4vw, 40px);
+}
+.access-feature h2 {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0 0 3px;
+}
+.access-feature p {
+  margin: 0;
+  font-size: 14px;
+  color: #4d605a;
+}
+.feature-symbol {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  color: var(--accent);
+}
+.feature-0 {
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.feature-0:after {
+  content: "";
+  position: absolute;
+  inset: 5px 3px;
+  border-block: 1.5px solid;
+}
+.feature-1:before,
+.feature-1:after {
+  content: "";
+  position: absolute;
+  inset: 2px 4px 5px 1px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.feature-1:after {
+  inset: 6px 0 1px 5px;
+  background: var(--paper);
+}
+.feature-2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+.feature-2:after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 9px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transform-origin: left;
+}
+.is-auth h1 {
+  font-size: clamp(50px, 4.7vw, 78px);
+}
+.is-auth .access-intro {
+  margin: 16px 0 24px;
+  font-size: 16px;
+}
+.is-auth .access-kicker {
+  margin-bottom: 17px;
+}
+.is-auth .access-photo {
+  height: auto;
+  min-height: clamp(480px, 63vh, 700px);
+}
+.is-auth .access-photo img {
+  position: absolute;
+  inset: 0;
+}
+.access-form,
+.access-help {
+  max-width: 440px;
+}
+.access-form label {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 15px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.access-form input {
+  background: #fffefa;
+  border: 1px solid #9caaa0;
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.access-form input[readOnly] {
+  background: #e8ece4;
+}
+.access-password {
+  position: relative;
+  display: block;
+}
+.access-password-field { margin-bottom: 15px; }
+.access-password-field label { margin-bottom: 6px; }
+.access-password input {
+  padding-right: 80px;
+}
+.access-password button {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  background: transparent;
+  color: #315b54;
+  font-size: 13px;
+  padding: 10px;
+  height: calc(100% - 2px);
+}
+.access-form .access-cta {
+  width: 100%;
+  margin-top: 4px;
+}
+.access-help {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  font-size: 14px;
+}
+.access-help summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.access-help p,
+.access-key p {
+  color: #475e56;
+}
+.access-key {
+  border-left: 3px solid var(--accent);
+  padding: 4px 12px;
+  margin: 18px 0;
+  background: #edf0e7;
+}
+.access-key p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+.access-key code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.access-form small {
+  display: block;
+  margin: -10px 0 16px;
+}
+.access-error {
+  color: #872c21;
+  background: #f6e8df;
+  padding: 8px 12px;
+  border-left: 2px solid;
+}
+.access-textbutton {
+  color: var(--ink);
+  background: transparent;
+  padding: 8px 0;
+}
+.access :focus-visible {
+  outline: 3px solid #a2650d;
+  outline-offset: 3px;
+}
+@media (min-width: 1500px) {
+  .access-main {
+    padding-block: 6vh;
+  }
+}
+@media (max-width: 850px) {
+  .access {
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+  .access-head {
+    min-height: 75px;
+  }
+  .access-main {
+    gap: 25px;
+  }
+  .access h1 {
+    font-size: clamp(48px, 7.1vw, 68px);
+  }
+  .access-photo {
+    height: 48vw;
+    min-height: 355px;
+  }
+  .access-intro {
+    margin: 22px 0;
+  }
+  .access-guide {
+    gap: 12px;
+  }
+  .access-feature {
+    gap: 9px;
+  }
+}
+@media (max-width: 640px) {
+  .access {
+    padding-bottom: 22px;
+  }
+  .access-head {
+    min-height: 68px;
+    gap: 10px;
+  }
+  .access-divider,
+  .access-descriptor {
+    display: none;
+  }
+  .access-brand {
+    font-size: 30px;
+  }
+  .access-nav {
+    font-size: 13px;
+  }
+  .access-main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 34px 0 24px;
+  }
+  .access h1 {
+    font-size: clamp(60px, 12vw, 78px);
+  }
+  .access-kicker {
+    margin-bottom: 18px;
+  }
+  .access-intro {
+    margin: 17px 0 22px;
+  }
+  .access-photo {
+    min-height: 0;
+    height: clamp(190px, 50vw, 310px);
+  }
+  .access-photo img {
+    object-position: center 62%;
+  }
+  .is-auth .access-photo {
+    display: none;
+  }
+  .is-auth h1 {
+    font-size: 52px;
+  }
+  .access-guide {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 18px;
+  }
+  .access-feature + .access-feature {
+    border: 0;
+    padding: 0;
+  }
+  .access-feature p {
+    font-size: 13px;
+  }
+}

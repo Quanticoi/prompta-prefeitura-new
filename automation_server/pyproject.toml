@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automation-server"
+version = "1.0.0"
+description = "Servidor de automacao de diarios com arquitetura clean modular"
+requires-python = ">=3.11"

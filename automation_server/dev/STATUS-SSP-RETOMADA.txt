@@ -1,0 +1,739 @@
+SSP - ENVIO REAL CONFIRMADO NA EXECUCAO #9 - 17/11/2026 23:44
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Usuario autorizou teste ponta a ponta pelo fluxo do botao e envio real ao email.
+A execucao manual #9 ja estava ativa desde 23:21:27; foi acompanhada pela API
+/api/runs/9 e pelo progresso interno ate terminar, sem novo disparo duplicado.
+Fim 23:44:38: success, exit 0, email_status sucesso; SMTP real para
+rui.lima@fsbholding.com.br. 497 candidatos, 64 lotes e 10 revisoes aprovados.
+Tempo real:1390,765s (23min11s), 111 chamadas Gemini. Coleta/extracao/preparo399,353s;
+atos extensos438,624s;analise455,969s;revisao/montagem93s;SMTP3,642s.
+O painel parecia parado porque o runner publica stdout e duracao ao terminar;
+o log progresso_ssp.log mostrou atividade continua. Sem alteracao no runner.
+Evidencias em automations/ssp_sp/dev/desempenho/recuperacao/20261117:
+execucao-painel-9.json/.log, progresso-painel-9.log, tempos-painel-9.json.
+Usuario confirmou recebimento do email e solicitou commit para novo teste na interface.
+Desempenho de 3-4 minutos NAO atingido. Nenhuma mudanca de codigo/deploy nesta etapa.
+
+HISTORICO - FALSO BLOQUEIO SEI CORRIGIDO, VALIDADO E IMPLANTADO - 17/11/2026 A NOITE
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Execucao manual 21:14-21:31 baixou/reutilizou os oito PDFs, mas falhou na IA.
+Causa comprovada no CSV real: SEInº 058.00028215/2026-31que, sem espaco antes
+de 'que'. O validador tratava o conectivo como parte do numero e rejeitava o
+identificador correto. Correcao apenas na comparacao, com contexto SEI e formato
+completo; fonte/evidencia/IDs/digitos preservados. Numeros alterados rejeitados.
+120 testes passaram. Fluxo completo de 17/11 aprovado: 497 analisados,
+57 incluidos, 440 excluidos, 32 topicos; HTML/texto/MIME e cobertura auditados.
+O item do erro esta incluido, com numero correto e evidencia literal preservada.
+Primeira rodada: 103 chamadas reais, 63/64 lotes; ultimo lote esgotou tres
+tentativas com 504 Deadline Exceeded. SEI passou na primeira resposta.
+Retomada do TESTE: 100 respostas reaproveitadas + 11 novas (1 analise e 10 revisao),
+208,357s, exit 0, SMTP simulado. Nao representa desempenho fresco em 3-4 minutos.
+Cache de respostas pertence ao teste; producao nao ganhou retomada de IA.
+Imagem aplicada: sha256:4826639d0d10dd53fcd59e709db4920db336164b90c6fcedd2c69871261ac994.
+Tres servicos saudaveis; login, rotas e hash do codigo implantado conferidos.
+Painel http://localhost:8084/runs. Nenhum job/email disparado pelo agente.
+Evidencias: automations/ssp_sp/dev/desempenho/recuperacao/20261117.
+
+HISTORICO - RECUPERACAO DE DOWNLOADS CORRIGIDA E IMPLANTADA - 17/11/2026 A NOITE
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Tres rodadas de duas tentativas por pendente; sessoes novas apos queda; cache
+por URL oficial/UUID com validade de uma hora, tamanho, SHA-256 e PDF integro.
+Cache persistente em /app/runtime/ssp_sp/downloads; volume runtime existente.
+118 testes passaram. Teste real: oito PDFs de 17/11; queda natural de Normativos
+recuperada e duas quedas simuladas em Gestao; somente Gestao voltou na segunda
+rodada, sete PDFs preservados. Coleta/download:169,722s; replay sem rede:1,1s;
+4.061 publicacoes extraidas dos quatro cadernos SSP; total:232,265s, sem IA/SMTP.
+Evidencias em dev/desempenho/recuperacao/20261117 dentro do modulo SSP.
+Cache copiado ao volume e confirmado sem rede depois de recriar o dashboard.
+Imagem:sha256:e030edcb0220db823b55caa176fa49ca913db8d5b86675d324e0b7511ca18f56.
+Painel localhost:8084/runs atualizado;servicos saudaveis;login e hashes verificados.
+Sem job/email disparado pelo agente. Fluxo completo de 17/11 com IA ainda pendente.
+Detalhes, limites de frescor do cache e comandos em RETOMADA-SSP-2026-11-17.txt.
+
+HISTORICO - DIAGNOSTICO DA EXECUCAO MANUAL #7 - 17/11/2026 A NOITE
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+#7 falhou no download, 18:24:53–18:35:25, exit 1, sem Gemini e sem e-mail.
+Gestao e Despesas: 80.359.477 bytes; seis tentativas interrompidas.
+Sonda confirmou HTTP->HTTPS e Range ignorado: HTTP 200 com arquivo inteiro.
+Mesmo downloader, teste isolado posterior: sucesso na primeira tentativa,
+58,788s, 80.359.477 bytes, 247 paginas, PDF integro. Evidencias preservadas em
+automations/ssp_sp/dev/desempenho/20261117/gestao-baseline.pdf e .json.
+Indica instabilidade de transferencia, sem identificar servidor versus rede.
+Nao representa correcao de causa nem execucao completa aprovada em 17/11.
+Nenhuma mudanca no downloader/imagem; nenhum job ou e-mail disparado pelo agente.
+Foram adicionados/aprimorados somente diagnosticos locais e registro de retomada.
+Ver RETOMADA-SSP-2026-11-17.txt para detalhes, limites e pendencias.
+
+HISTORICO - AJUSTES EDITORIAIS VALIDADOS E IMPLANTADOS - 17/11/2026 14:02
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Detalhes e pendencias atualizados em RETOMADA-SSP-2026-11-17.txt.
+112 testes passaram na imagem final, sem rede. Revisao real:76cache+13chamadas novas,
+225,871s. Replay final:71,738s,89cache,zeroAPI. AmbosSMTPsimulado,zeroemails.
+439candidatos identicos ao baseline;54incluidos,385excluidos,26topicos;
+auditoriaHTML/texto/MIME aprovada. Previa em automations/ssp_sp/dev/desempenho/20261116.
+Corrigidos: gestor de contrato indevidamente tratado como aquisicao; consumiveis;
+promocao individual; prioridade de suspensao rotineira; impactos genericos;
+espacos internos de valoresR$. Fontes, fatos e cobertura preservados.
+Atalho dev/testar.ps1 usa corpus desempenho; -Corpus edicoes acessa o anterior.
+Baseline anterior preservado em desempenho/20261116/baseline-antes-ajustes-20261117.
+Painel http://localhost:8084/runs iniciado com nova imagem e tres servicos healthy;
+login/rotas/Origin/logout aprovados e hashes do codigo conferidos.
+Imagem:sha256:3bc2d679f6f9d0b31d08d0132f217b23b41e4305962374ac358a6146c9c0a841.
+Nenhum job ou email disparado;nenhum commit/push nesta retomada;.env preservado.
+Aceite editorial e medicao fresca incluindo download ainda pendentes.
+Tempos com cache NAO comprovam meta3-4min;baseline inteiramente fresco anterior589,727s.
+
+HISTORICO - OTIMIZACAO VALIDADA E IMPLANTADA - VIRADA 16/17 NOVEMBRO 2026
+RETOMADA E PENDENCIAS: ler primeiro RETOMADA-SSP-2026-11-17.txt nesta pasta.
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Imagem ativa: sha256:4ac1410e788b9a44ee03b65b29598e66979bf25cbf4bbc0c3c81eb0b8c6f1d6c.
+Build/up --wait concluidos; tres servicos saudaveis; login, rotas, SSP e logout verificados.
+Codigo da imagem comparado com arquivos testados; dev/evidencias/credenciais excluidos.
+110 testes passaram. Rodada COMPLETA com respostas NOVAS, zero cache e SMTPsimulado:
+589,727s (9min50s), extracao44,664s, analise434,341s, revisao87,748s; 89chamadas Gemini.
+Corpus dev/desempenho/20261116:439blocos identicos ao corpus anterior, sem cortes.
+Auditoria aprovada:439analisados,60incluidos,379excluidos,32bullets,HTML/texto/MIME coerentes.
+Selecao editorial ainda depende da conferencia do usuario; auditoria automatica nao e aceite editorial.
+Melhorias: lotes12/96k, concorrencia4, reparo apenas de itens invalidos, clientes por thread,
+progresso_ssp.log durante execucao; BPAmb reconhecido pela hierarquia oficial; datas equivalentes
+comprovadas; impacto opcional fora do formato descartado sem reescrever o resumo.
+O teste de9min50s NAO inclui download. Nao prometer3-4min no painel nem considerar
+essa meta de velocidade atingida. Painel continua download+processamento da edicao corrente.
+Execucao manual #6 do usuario terminou16/11 23:39:23, exit0, envio SMTP sucesso para
+rui.lima@fsbholding.com.br,46min46s,190chamadas. Log/metadados preservados em dev/edicoes/20261116.
+Nenhuma nova execucao de painel ou email foi disparada pelo agente nesta otimizacao.
+Sessao68709 encerrada exit0; nenhum teste de desempenho pendente. Painel http://localhost:8084/runs.
+
+HISTORICO - SSP - OTIMIZACAO EM TESTE REAL, AINDA NAO IMPLANTADA - 16/11/2026
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Usuario reportou demora e reafirmou: palavras-chave filtram blocos; blocos vao a IA.
+Execucao manual #6 iniciou22:52:37; download/extracao terminaram22:54:40.
+Execucao #6 CONCLUIU23:39:23: exit0, email sucesso para Rui, 2805,842s/46min46s,
+190chamadas Gemini. Log e metadados preservados em dev/edicoes/20261116/execucao_painel_6.*.
+Comparacao: Governo SP faz chamada principal com cortes de textos/pautas;
+SSP preserva439blocos, 2.563.953caracteres, mas antes tinha136lotes sequenciais.
+Alteracao local: lotes ate12itens/96k caracteres, reserva24k, concorrencia4;
+mantem limites, filtros, fonte, cobertura, revisao editorial e ordem final.
+execucao_lotes.py limita janela ativa; falha bloqueia novos lotes e resultado parcial.
+Clientes Gemini por thread e contadores protegidos. progresso_ssp.log local em tempo real.
+110testes passaram. Estimativa estrutural:135lotes diretos ->56, mais ato extenso.
+Primeiras duas medicoes frescas expuseram falsos bloqueios: BPAmb na hierarquia
+nao reconhecido como PM; data19/11/2026 vs19de novembro; impacto opcional fora do formato.
+Corrigidos com evidencia institucional, equivalencia de data completa e descarte do
+impacto opcional, preservando resumo. Reparo editorial agora reenvia so itens invalidos;
+IDs/cobertura globais continuam obrigatorios e a ordem final e preservada.
+Teste REAL sem cache reiniciado23:49 em dev/desempenho/20261116, usando4PDFs preservados,
+nenhum download DOE e SMTPsimulado. Container ssp-desempenho-dev, sessao68709.
+Ainda nao declarar velocidade final nem liberar esta otimizacao no painel.
+Nao iniciar outra execucao/email pelo painel. #6 ja terminou; deploy so apos teste completo.
+
+HISTORICO - SSP - CORRECAO IMPLANTADA NO PAINEL EM 16/11/2026
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Usuario autorizou atualizar o painel apos os testes locais.
+Build e ativacao concluidos; dashboard, frontend e postgres saudaveis.
+Imagem ativa: sha256:93ff31a08ade092982bfca92cb3f10172dc9cb4e0adfe48da0a6d545eda1565a.
+Arquivos da imagem conferem com os arquivos validados. Dados dev, evidencias
+e local/.auth.env excluidos da imagem. Verificacao de login, protecao das rotas,
+administracao, acesso SSP, origem e logout aprovada.
+Correcao DEBATES aplicada; base de validacao: 101 testes e auditoria de 439 candidatos.
+Nenhuma automacao disparada nem email enviado pelo agente nesta implantacao.
+Painel liberado para teste manual: http://localhost:8084/runs.
+Painel continua com download + analise nova Gemini + envio conforme configuracao.
+Destinatario conferido antes da ativacao: somente rui.lima@fsbholding.com.br.
+O replay offline de 73,710s em dev NAO mede o tempo da analise nova no painel.
+
+HISTORICO ANTERIOR - SSP - TESTE EM DEV PRONTO; CORRECAO LOCAL NAO IMPLANTADA
+Registro: 2026-11-16T22:29:25
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+Usuario pediu acompanhar demora e guardar edicao fixa em dev para testar antes de
+alterar download+processamento. Foi criado dev dentro do modulo SSP, sem mudar core.
+
+EXECUCAO MANUAL #5 OBSERVADA ATE O FIM
+- Inicio16/11 21:34:18, fim22:18:09, duracao2630,8755s (~43min51s), exit1, emailfalha.
+-8PDFs baixados em4min17s; extracao26,6s, CSV gerado21:39. Maior tempo na analise.
+-438/439validados; ultimo a02a7dd8 bloqueado por regra DEBATES, depois172chamadas.
+-Log/resultados copiados para dev/edicoes/20261116/execucao_painel_5.log e .json.
+-Runner usa subprocess.run(capture_output=True), publica log so ao terminar.
+Nao alterar esse runner compartilhado nesta tarefa. Nenhuma execucao manual ativa.
+
+ARQUIVOS E MODOS LOCAIS
+- dev/preparar_edicao.py copia PDFs/URL/IDs/hashSHA256/cache a partir das evidencias.
+- dev/edicoes/20261116 contem4cadernos SSP originais, coleta-local.json, resultado.json,
+  cache-modelo, candidatos/analises, preview.html/.txt/.eml, tempos.json e auditoria.json.
+- tests/fonte_local.py valida cobertura4cadernos, data, tamanho/hash e simula catalogo
+  oficial preservado; nenhum download nem consultaDOE. testes de corrupcao/ausencia/data.
+- dev/testar.ps1: offline(default) --network none e somente-cache; ajustes usa cache
+  quando prompt/modelo/config iguais e chamaGemini somente para faltantes; nova-analise
+  ignora cache e chamaGemini para tudo, mas usa os mesmos PDFs. TodosSMTPsimulado.
+- dev/testar_caso.py permite analisar UM candidato com resposta nova, semSMTP.
+- dev/LEIA-ME.txt documenta comandos/limites. Dockerignore exclui pasta dev da imagem.
+- Verificador agora registra tempos de extracao/analise/revisao/total e cache vs API.
+
+CORRECAO DO BLOQUEIO, SOMENTE LOCAL
+- Removida dependencia de lista de verbos para reconhecer atribuicao parlamentar.
+- Origem DEBATES gera contexto_fonte='Pronunciamento parlamentar registrado no Diario'
+  na montagem, exibido em HTML/texto. Resumo nao e reescrito. Discurso nao e contado
+  como movimentacao processual do dia. Validacoes de fatos/estagio/fontes mantidas.
+-101testes passaram. Caso a02a7dd8 testado isoladamente:69,8s,3respostas NOVAS, sucesso.
+-Primeiro replay offline anterior a correcao:74,769s,194cache,0Gemini, identico ao baseline.
+-Fluxo com ajustes:124,521s,190cache+3Gemini novos,439analisados,63incluidos,35bullets,
+  auditoria aprovada; tempos-ajustes.json preservado.
+-Replay OFFLINE FINAL corrigido:73,710s (extracao44,251;analise3,920;revisao1,259),
+ 193cache,0Gemini,exit0. 439candidatos/63incluidos/35bullets. Auditoria final aprovada.
+-Sessoes56797,81608,60983,29434 encerradas; nenhum teste ficou ativo.
+-NENHUM email real enviado pelo agente. Replay em74s NAO e velocidade de analise nova.
+
+ESTADO DO PAINEL / PROXIMO PASSO
+-NAO houve build/up neste turno. Painel ainda usa imagem anterior86ef033... que falhou#5.
+-Nao recomendar novo teste no painel antes de decidir aplicar correcao local.
+-Usuario propos homologar em dev primeiro, reintegrar download+processamento depois.
+-Maior demora continua chamadasGemini; guardarPDF evita download, nao elimina latenciaIA.
+-Relevancia editorial ainda sujeita a homologacao. Nenhum outrodiario/app/core alterado.
+-.env/.env.example preexistentes preservados; nenhumcommit/push.
+
+HISTORICO SUPERADO ABAIXO
+
+SSP - CORRECOES APLICADAS E NOVA RODADA CONCLUIDA
+Registro final: 2026-11-16T20:55:30
+ESTE BLOCO PREVALECE SOBRE TODO HISTORICO ABAIXO.
+
+- Falha manual17:33: apos baixar8PDFs e extrair439candidatos, bloqueou corporacao PC
+  no ato9a96afd de Sertaozinho. Nao era erro SMTP nem ordem download/processamento.
+- Comparados governo_sp e governo_rj somente em leitura. Mesmo fluxo geral coleta,
+  extracao, filtro, Gemini e email. GovernoSP faz cortes de pautas por contexto;
+  nao copiar esses cortes para SSP. Nenhum outro diario foi alterado.
+- ESCOPO: DOE-SP/SSP. Referencias editoriais: Informacoes Diario Oficial SSP-Prompta,
+  Feedback22_10a29_10 e reuniao29/10. GovernoSP/RJ NAO eram referencias editoriais
+  declaradas; foram comparacoes tecnicas feitas nesta rodada, esclarecido ao usuario.
+
+ALTERACOES TESTADAS
+- Unidade institucional reconhecida no campo formal Interessado, alem de orgao/setor.
+- Excluidos preservam ID/motivo/fonte/cobertura; campos nao publicados normalizados.
+- Numero opcional de agrupamento nao comprovado vira null; conta publicacoes.
+  Numeros do resumo continuam validados; nao se cria identificador substituto.
+- Movimentacao processual sem evidencia vira tipo null: resumo preservado e revisao
+  de relevancia continua; nao se infere disciplina de afastamento/contrato/pessoal.
+- Editoria por origem extraida aplicada ANTES de validacao, nao so ao renderizar.
+- Propoe/proposta/sugere/indica preservam estagio propositivo; aprovacao/vigencia
+  indevidas continuam rejeitadas. Pronunciamentos continuam atribu?dos a fonte.
+-438candidatos vao integrais ao modelo dentro do teto ja existente de ato unico;
+  apenas250466caracteres ainda segmentados. De65 para8segmentos intermediarios.
+-97testes locais passaram; git diff --check passou.
+
+NOVA RODADA REAL E AUDITORIA
+- Pasta tests/evidencias/nova_execucao/20261116 criada sem qualquer cache de respostas.
+- PDFs/resultados preservados copiados; respostas NOVAS do Gemini, sem cache legado.
+- Retomadas reaproveitaram so respostas desta rodada, revalidando integralmente.
+- Sessoes36610,83829,23090 encerraram por validacoes corrigidas; final52333 exit0.
+-8PDFs validados;4cadernos processados;3617publicacoes;439/439candidatos analisados.
+-136lotes editoriais;18lotes revisaram116preselecionados;194chamadas na passagem final.
+-63publicacoes incluidas,376excluidas,35bullets,34linksPDF,maior resumo418caracteres.
+-3destaques,3sensiveis,4grupos,4Gabinete,3PC,8PM,5PTC/Bombeiros,5Outros.
+- Auditoria integral passou: cobertura/fontes/IDs sem duplicacao/contagens/MIME/assunto/To.
+- Evidencias: auditoria.json, analises*.json, preview.*, regressoes_campos_editoriais.json.
+- Nenhum e-mail enviado. SMTP totalmente simulado. Nenhuma execucao de teste ficou ativa.
+
+IMPLANTACAO E ACESSO
+- Build dashboard concluido, imagem86ef033f83871c5db44e41afff0d5e7cd31a9dfd81c6cfb8b79453b2e5225024.
+-7arquivos producao iguais aos testados; imagem sem evidencias ou local/.auth.env.
+- Nenhuma execucao manual ativa antes de up --no-build --wait.
+- Dashboard/frontend/postgres healthy; verificacoes de login, rotas, origem e logout passaram.
+- Painel http://localhost:8084/runs; usuario escolheSSP e ExecutarAgora.
+- Destinatario confirmado rui.lima@fsbholding.com.br, lista1;lista2vazia.
+- Usuario fara teste real; nao disparar pelo agente. Recebimento real ainda nao comprovado.
+- Nova execucao manual consulta modelo de novo; nao prometer duracao curta ou identico conteudo.
+- Selecao editorial ainda exige homologacao: compras/obras/itens administrativos mantidos
+  precisam avaliacao do usuario. Nao declarar perfeicao factual/editorial pela auditoria.
+- Nenhum recurso novo de links; permanecemPDFs. Sem commit/push, sem mudarapp/core/scheduler.
+- .env/.env.example preexistentes preservados.
+
+HISTORICO SUPERADO ABAIXO
+
+ATUALIZACAO 20:45 - sessao ATIVA 52333, container ssp-modelo-real.
+23090 parou432/439: indicacoes Alesp d8d6ecd classificadas SSP-Gabinete;
+resumo preservava propoe mas guard exigia palavra projeto. Corrigido: editoria
+por origem extraida ANTES da validacao (mesma regra antes so na renderizacao),
+formulacoes propoe/proposta/sugere/indica aceitas como estagio propositivo;
+aprovada/sancionada/entra em vigor continuam rejeitadas. 97 testes passaram.
+Ainda nao atualizou painel. Retomada reusa respostas da rodada NOVA, nao cache legado.
+Pasta evidencia nova_execucao/20261116; auditar essa pasta ao concluir.
+
+ATUALIZACAO 20:28 - sessao ATIVA 23090, container ssp-modelo-real.
+Sessao 83829 parou em266/439; ID14bc4ef: afastamento sem disciplina explicita
+recebeu tipo movimentacao_processual pelo modelo em3tentativas. Agora normaliza
+essa classificacao nao comprovada para null, preservando resumo/fonte e revisao
+de relevancia. Helper movimentacao_comprovada compartilha regra com validacao.
+96 testes passaram. Rodada nova sem cache legado em nova_execucao/20261116;
+retomadas reusam apenas respostas desta rodada e revalidam. Falha original9a96
+superada: lote37/136 validado; item excluido com corpPC normalizada para null.
+Painel AINDA NAO atualizado, nenhum email enviado. Concluir fluxo/auditoria antes
+de build/up/login/saude/destinatario. Escopo editorial DOE-SP/SSP documentos,
+GovernoSP/RJ somente comparacao tecnica recente.
+
+ATUALIZACAO 20:08 - sessao ATIVA 83829, container ssp-modelo-real.
+Sessao 36610 parou em 53/439: modelo colocou dois processos no campo de identificador unico.
+Ajustado: identificador opcional nao comprovado vira null; agrupamento conta publicacoes.
+Numeros no resumo seguem validados. 96 testes passaram. Retomada reusa somente respostas
+da rodada nova, pasta tests/evidencias/nova_execucao/20261116. Painel ainda sem correcoes.
+Usuario perguntou referencia NO ESCOPO: DOE-SP/SSP, documentos Informacoes Diario Oficial SSP,
+Feedback 22_10 a 29_10 e reuniao 29/10. Governo SP/RJ sao comparacoes tecnicas feitas agora,
+NAO referencias editoriais definidas no escopo. Nenhum outro diario alterado.
+Simplificacao: 438 candidatos integrais sem selecao intermediaria; apenas ato250466chars
+continua segmentado em8partes (antes65partes em24atos). 136 lotes editoriais na rodada atual.
+
+SSP - NOVA FALHA MANUAL; CORRECAO EM TESTE, PAINEL AINDA NA VERSAO ANTERIOR
+Registro: 2026-11-16T19:59:05
+Usuario executou 17:33 a 18:04; erro corporacao PC no ID 9a96afd43fa6.
+Downloads recuperaram IncompleteRead; todos PDFs baixados ANTES da extracao.
+Fonte tem Interessado: UGE 180298 - DELEGACIA SECCIONAL DE POLICIA DE SERTAOZINHO.
+Validador procurava essa unidade somente orgao/setor, que estavam genericos.
+Comparados governo_sp e governo_rj: coleta > extracao > filtro > Gemini > email.
+SSP mesma ordem; camada editorial adicional estava fragil/onerosa.
+Correcoes locais: reconhecer unidade no campo formal Interessado; limpar metadados
+nao publicados de excluidos mantendo ID/motivo/fonte/cobertura; analisar fonte integral
+quando cabe no limite de ato unico, evitando selecao intermediaria pelo modelo.
+95 testes locais passaram. Nenhum outro diario modificado.
+Teste real NOVO, sem respostas preexistentes: sessao 36610, container ssp-modelo-real.
+Pasta tests/evidencias/nova_execucao/20261116. PDFs/resultados copiados; cache iniciou vazio.
+Inicio 19:58. SMTP SIMULADO; usuario fara disparo real, nao enviar pelo agente.
+Painel ainda NAO atualizado. Nao dizer pronto antes de fluxo completo e implantacao.
+Proximos: acompanhar sessao; corrigir falhas se houver; auditar preview, build, conferir
+imagem, checar nenhum job ativo, up --no-build --wait, verificar login/saude/destinatario.
+
+HISTORICO SUPERADO ABAIXO
+
+SSP - CORRECAO TECNICA APLICADA; PRONTO PARA TESTE MANUAL DE HOMOLOGACAO
+Registro final: 2026-11-16T17:27:34
+
+RESULTADO VIGENTE (PREVALECE SOBRE TODO HISTORICO ABAIXO)
+- Edicao efetivamente validada: 16/11/2026, a mesma que falhou no envio do usuario.
+- Sessao final 67660 encerrada exit 0. Nenhum teste de modelo ficou ativo.
+- 8 PDFs validados; 4 cadernos processados; 3.617 publicacoes extraidas; 439 candidatos.
+- 65 segmentos literais validados por referencias; 439/439 candidatos analisados.
+- Revisao de relevancia concluida: 93/93 itens preliminares.
+- Final: 60 publicacoes incluidas, 379 excluidas, 30 bullets; maior resumo 395 caracteres.
+- 3 destaques, 2 sensiveis, 4 grupos processuais, demais editorias; 28 links de PDFs.
+- 93 testes locais passaram; auditoria integral passou; git diff --check passou.
+- Auditoria verifica cobertura, fontes, IDs sem duplicacao, agrupamentos, MIME HTML/texto,
+  assunto e destinatario. Evidencias em tests/evidencias/20261116/auditoria.json e preview.*.
+- Corrigida transcricao nao literal: modelo indica blocos, codigo copia texto original.
+- Corrigidos limite de ato extenso e falsos bloqueios de PAE e absolvicao expressa.
+- Falas da secao DEBATES exigem atribuicao ao pronunciamento; nao sao atos normativos.
+- Refinada relevancia para distinguir ato de suporte e mudanca efetiva; suprimidos elogios genericos.
+
+PAINEL ATUALIZADO E VERIFICADO
+- Build dashboard concluido, imagem 81529ca0413643c3aabc30c7a0ccaaf0c99ea3113755aa87700f1a06a5b12985.
+- 7 arquivos de producao conferidos byte a byte contra os testados.
+- Imagem nao inclui tests/evidencias nem local/.auth.env.
+- Nenhuma execucao manual ativa antes da atualizacao.
+- Compose up -d --no-build --wait concluido; dashboard, frontend e postgres healthy.
+- Login correto/incorreto, protecao de rotas, origem e logout verificados.
+- Painel: http://localhost:8084/runs. Usuario escolhe SSP e Executar Agora.
+- Unico destinatario confirmado: rui.lima@fsbholding.com.br, lista 1; lista 2 vazia.
+- NENHUM E-MAIL REAL ENVIADO PELO AGENTE. Todos os testes tiveram SMTP simulado.
+- Nao houve disparo manual pelo agente. Usuario pediu para ELE testar apos aviso final.
+- A execucao manual refaz chamadas ao Gemini (cache existe somente no teste), podendo demorar.
+
+ESCOPO E LIMITES DA HOMOLOGACAO
+- Objetivo: extrair por palavras-chave e contexto, sintetizar fatos e organizar conforme documento.
+- Nenhuma nova busca de links individuais. Permanecem links de PDFs ja implementados.
+- Pronto tecnicamente para teste manual, NAO aprovado definitivamente em relevancia editorial.
+- Ainda ha itens de manutencao/compras e afastamento na selecao; usuario deve homologar relevancia.
+- Nao alegar que validacao automatica comprova perfeicao factual/editorial ou chegada na caixa postal.
+- Nenhuma alteracao em app/core/scheduler/outros diarios. .env e .env.example preexistentes preservados.
+- Nenhum commit/push realizado.
+
+HISTORICO SUPERADO ABAIXO
+
+ATUALIZACAO 16/11/2026 17:18 - VALIDACAO FINAL EM CURSO
+Sessao atual 74170 / ssp-modelo-real. Sessao 32020 encerrou exit 0.
+439/439 candidatos + 93/93 revisados; SMTP SIMULADO; auditoria passou (68 incluidos, 38 bullets).
+Leitura editorial identificou fala parlamentar sem atribuicao e rotinas/impactos genericos.
+Adicionada validacao de atribuicao em DEBATES; refinado prompt de relevancia; supressao de elogio generico.
+93 testes locais passaram. Nova rodada completa reaproveita cache identico e revalida tudo.
+Painel ainda NAO atualizado. Usuario fara envio manual somente apos aviso final.
+Proximos passos: concluir 74170, auditar e ler preview; rebuild SSP, verificar nenhuma execucao ativa,
+up --no-build --wait, verificar login/destinatario/imagem; registrar resultado e avisar usuario.
+Nenhum e-mail real autorizado neste teste; nao disparar job pelo agente.
+
+HISTORICO SUPERADO ABAIXO
+SSP — CORREÇÃO EM TESTE EM 16/11/2026; ÚLTIMA RETOMADA ÀS 16:51
+SESSÃO VIGENTE: 32020 / container ssp-modelo-real. Sessões 5778, 43916 e 82209 encerradas.
+65/65 segmentos concluídos; rodada atual chegou a 352/439 (lote 96/122).
+Rodada anterior parou em 264/439 pelo falso bloqueio da absolvição expressa, já corrigido.
+91 testes locais passaram. Corrigido falso bloqueio de PAE da PM em alegações finais:
+reconhece Processo Administrativo Exoneratório por extenso, sem inferir expulsão.
+Painel continua sem esta correção; teste SMTP simulado. Atualizar só após fluxo completo.
+Usuário perguntou se links estavam sendo incluídos agora. Esclarecido: esta correção
+não implementa busca de links individuais dos atos; permanecem os links de PDFs já
+existentes no boletim. Nenhuma ampliação de escopo de links foi solicitada.
+Último pedido do usuário: avisar quando finalizar para ELE testar manualmente.
+Concluir teste integral, aplicar correção e verificar painel antes de avisar que está pronto.
+Não disparar e-mail real pelo agente.
+Usuário reforçou o OBJETIVO: extrair informações do Diário por palavras-chave e
+contexto e organizar temas na estrutura do documento. Não fazer julgamento jurídico.
+Foi esclarecido que "julgo improcedentes" era texto da fonte citado no diagnóstico,
+não conclusão do agente. Corrigido falso bloqueio da expressão "ABSOLVENDO-O da
+eventual responsabilidade": hipótese futura segue rejeitada, decisão expressa passa.
+
+REGISTRO ANTERIOR ÀS 16:19 (SUPERADO PELA SESSÃO ACIMA)
+ATUALIZAÇÃO: sessão 5778 encerrou após 56/65 segmentos por limite de consolidação.
+Caso: APOSTILA 5748c1ce12b2, 157.239 caracteres. Teto consolidado ajustado de 128k
+para 256k apenas para ato único; lotes normais preservados. Regressão >150k passou.
+Sessão ATIVA agora 43916, container ssp-modelo-real; cache reaproveita as 57 respostas.
+Edital de Limeira, origem da falha do usuário, passou nos 2 segmentos; prova em
+tests/evidencias/20261116/regressao_limeira.json: entrada integral, faixas válidas,
+texto literal copiado pelo código. Nenhum envio. Painel ainda com versão anterior.
+Imagem preparada antes do ajuste de orçamento; precisa reconstruir antes de ativar.
+ESTE BLOCO PREVALECE: a liberação de homologação registrada às 13:52 foi insuficiente.
+Usuário executou edição 16/11 às 14:42; falhou às 14:54, exit 1, nenhum e-mail enviado.
+439 candidatos. Download recuperou IncompleteRead; bloqueio real: trecho não literal
+na segmentação do Gemini, chamada 13, mesmo após o único reparo permitido.
+Corrigida a causa: segmentos agora apresentam blocos numerados; modelo retorna
+faixas de referências (schema JSON), e o código copia texto original sem transcrição.
+Cobertura e orçamento preservados; referências inválidas falham após um reparo,
+sem envio parcial. Faixas sobrepostas são unidas, faixas separadas não são coladas.
+89 testes locais passaram. PDFs reais preservados da execução do painel em
+tests/evidencias/20261116; 8 PDFs validados, 3.617 publicações extraídas nos 4 cadernos.
+Teste integral de 16/11 ativo: sessão 5778, container ssp-modelo-real, SMTP simulado.
+Painel AINDA NÃO recebeu essa correção. Só atualizar após prova com edição de hoje.
+Não enviar e-mail pelo agente. Não declarar a edição atual aprovada antes do fim.
+
+HISTÓRICO ANTERIOR — SSP EM 16/11/2026, 13:52
+
+PRONTO PARA TESTE MANUAL DE HOMOLOGAÇÃO NO PAINEL; NÃO É APROVAÇÃO EDITORIAL DEFINITIVA.
+Painel: http://localhost:8084/runs — login existente, escolher SSP e Executar Agora.
+Único destinatário confirmado pela API: rui.lima@fsbholding.com.br, lista 1; lista 2 vazia.
+NENHUM e-mail real enviado pelo agente. TLS e autenticação SMTP Gmail aprovados sem envio.
+Disparo manual usa a DATA CORRENTE. Corpus validado abaixo é de 13/11/2026, não de 16/11.
+
+RESULTADOS CONCLUÍDOS
+- 87 testes locais passaram, sem rede/SMTP; git diff --check passou.
+- Fluxo real com Gemini 2.5 Flash completou 270/270 candidatos da edição de 13/11.
+- Primeira seleção: 81 incluídos, 189 excluídos, 63 bullets; minha revisão do conteúdo identificou excesso de rotina.
+- Segunda leitura de relevância implementada em selecao_editorial.py, mesmo modelo,
+  sem reescrever fatos nem ampliar captura; 13 lotes revisaram os 81 incluídos.
+- Resultado final: 52 publicações mantidas, 218 excluídas, 34 bullets, 23 links únicos.
+- Maior resumo: 375 caracteres. Até 3 destaques e 3 pontos sensíveis; processos agrupados.
+- Grupos: PM 16 publicações; PC 4 processos; PTC 1 processo; PM 1 publicação adicional
+  de processo já individualizado (não somar como novo). Duas publicações processuais no topo.
+- auditar_relatorio_real.py passou: cobertura, fontes, contagens, ausência de duplicação
+  dos IDs, MIME HTML/texto, assunto e destinatário coerentes.
+- Rodada final com cache por hash: sessão 16010 encerrada exit 0. Sem teste/container de IA ativo.
+- Cache só no teste; produção consulta novamente a edição corrente e pode ser demorada.
+- Imagem SSP reconstruída e ativada por compose up --no-build --wait.
+- Código empacotado comparado byte a byte com código testado; .auth.env e evidências ausentes da imagem.
+- Três serviços healthy: postgres, dashboard (8010), frontend (8084).
+- Login, senha inválida, rotas protegidas, API 401, proteção Origin e logout verificados após atualização.
+- Agendador local continua desativado. Nenhuma execução manual estava ativa ao atualizar.
+
+ARTEFATOS
+automation_server/automations/ssp_sp/tests/evidencias/20261113/
+  preview.html, preview.txt, preview.eml — mensagem final capturada; não enviada.
+  auditoria.json — métricas finais e limites da verificação.
+  candidatos.json — 270 candidatos; analises_preliminares.json e analises.json — decisões e evidências.
+  cache-modelo/ — respostas reais por hash do prompt/configuração, sem adulteração.
+
+O QUE MUDOU NESTA RETOMADA
+- Contrato estruturado, evidências por referências copiadas da fonte, cobertura integral e reparos limitados.
+- Até duas correções editoriais, uma por segmento; falha persistente impede qualquer envio parcial.
+- Reconhecimento institucional PC/PM/PTC/CB/SSP e de procedimentos (incluindo PAE/CJ/IPM),
+  sem tratar aposentadoria, licença ou contrato como processo disciplinar.
+- Equivalências numéricas contextuais: zeros em quantidades, ordinal º/°, 24h/24 horas,
+  citação abreviada de lei com mesmo número/ano; diferenças reais continuam rejeitadas.
+- Rótulos de grupos em singular/plural corretos; Legislativo e MP respeitam origem nas editorias.
+- Revisão final de relevância remove rotinas e impactos especulativos, preserva todos os IDs
+  e atos processuais agrupáveis; revisão incompleta também bloqueia SMTP.
+- Implementação/testes somente em automations/ssp_sp. Alterações prévias em .env e
+  .env.example preservadas. Nenhum commit, push ou alteração em outro diário.
+
+LIMITES/PENDÊNCIAS DE HOMOLOGAÇÃO
+- Avaliar editorialmente afastamentos/eventos, obras para AVCB, itens administrativos limítrofes
+  e exclusão de convênios de trânsito. Decisões e motivos estão disponíveis em analises.json.
+- Não foi homologado o recebimento real nem a aparência em Outlook/Gmail.
+- CUA navegador indisponível: browser access host unavailable. HTML/texto revisados em arquivo.
+- Não afirmar que futuras edições ou cada frase estão factual/editorialmente perfeitas:
+  validação determinística e revisão de relevância não substituem homologação humana.
+- Envio real fica com o usuário pelo painel; não disparar por conta própria.
+- Não reexecutar novas chamadas reais sem necessidade; a edição 13/11 já está integralmente validada.
+
+COMANDOS PRINCIPAIS (PowerShell, raiz do repositório)
+docker compose -f automation_server/automations/ssp_sp/local/compose.yml up -d --no-build --wait
+python -B automation_server/automations/ssp_sp/local/verificar_login.py
+python -X utf8 -B automation_server/automations/ssp_sp/tests/auditar_relatorio_real.py automation_server/automations/ssp_sp/tests/evidencias/20261113
+docker run --rm --network none --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp:ro" -w /ssp prompta-ssp-local-dashboard:latest -B -m unittest discover -s tests -p "test_*.py"
+
+REGISTROS HISTÓRICOS SUPERADOS — sessões, bloqueios e pendências abaixo NÃO são o estado atual.
+SSP — RETOMADA EM 16/11/2026 (HISTÓRICO)
+ESTADO MAIS RECENTE (13:30): suíte 76/76 aprovada; rodada atual 261/270.
+Sessão ativa 25729, container ssp-modelo-real, SMTP SIMULADO, zero envios.
+Último bloqueio: resumos legislativos >450 após expansão de números no reparo.
+Diagnóstico agora pede síntese/omissão de detalhes em resumos próximos do teto.
+Conselho de Justificação reconhecido como procedimento processual, com regressão.
+Imagem dashboard reconstruída, mas painel AINDA NÃO RECRIADO com ela.
+Destinatários confirmados via API: somente Rui, lista 1; nenhuma execução ativa.
+Navegador CUA indisponível (browser access host unavailable); revisão visual pendente.
+Ainda NÃO há preview completo; não declarar fluxo aprovado antes de encerrar 270/270.
+Os registros abaixo são históricos e podem conter sessões encerradas.
+Reconhecido PAE da PM com defesa prévia/contrarrazões, sem confundir programa PAE.
+Rótulos de contagem agora usam movimentações processuais, incluindo atos judiciais.
+Reconhecimento processual inclui flagrante/soltura/liberdade provisória/Justiça Militar.
+Anulação de punição não pode virar absolvição sem esse resultado na fonte; diagnóstico
+agora orienta classificação processual preservando o resumo da decisão publicada.
+Datas dd/mm podem omitir ano só com contexto de data comprovado nos dois textos.
+Diagnóstico distingue datas e contagens calculadas; nenhuma contagem da IA liberada.
+Corpus restante verificado: reconhecidos DEIC e delegado seccional/divisionário.
+Uma única correção mostrou-se insuficiente em dados reais: agora até DUAS correções
+editoriais (3 chamadas máximas), mantendo UM reparo por segmento extenso. Cada
+reparo recebe apenas fonte e última resposta/diagnóstico, sem acumular contexto.
+Teste confirma limite, recuperação no segundo reparo e nenhum SMTP após falha.
+Adicionados cargos científicos oficiais vinculados à SSP e unidades/cargos PC.
+Último bloqueio: modelo atribuiu curso de papiloscopistas da PC à PTC e repetiu
+o erro no reparo; diagnóstico agora exige mudar explicitamente corporacao rejeitada.
+Reparo factual agora recebe todos os problemas do mesmo item, não só o primeiro;
+instrução de correção vem depois da resposta inválida. Sem aceitar resultado parcial.
+Novo bloqueio revelou aposentadoria classificada como movimentação disciplinar.
+Validação agora exige marcador disciplinar/IPM/PAD/sindicância/corregedoria/punição
+na fonte para esse agrupamento. Regressões cobrem aposentadoria/licença/contrato.
+Rodada 12:34 ativa: container ssp-modelo-real; sessão 78080; SMTP simulado.
+Rodada anterior chegou a 104/270 candidatos, sem concluir e sem envio.
+Corrigidos Centro de Motomecanização/PM e prefixo SEI- em processo, com regressões.
+Corrigida exigência indevida de resumo para projeto de lei EXCLUÍDO.
+Revisão editorial parcial encontrou excesso de rotina (fiscal de contrato,
+compras administrativas, acumulação de cargos, pequenos ajustes de entrega).
+Prompt refinado para concisão/relevância, preservando exceções operacionais
+e agrupamento disciplinar. A análise editorial será refeita, segmentos em cache.
+Rodada com novo prompt chegou a 36/270; corrigidos números presentes no cabeçalho
+original (não apenas corpo) e delegacia local vinculada à SSP como PC, sem aceitar
+delegacia federal/militar. Evidência institucional: Decreto SP 54.927/2009.
+Diagnóstico de corporação agora indica null/valores comprovados para o reparo.
+Rodada 12:24: container ssp-modelo-real; sessão 49086; SMTP simulado.
+Corrigidos: comparação NFKC em processos com º; quantidades 05=5 sem normalizar
+IDs compostos; diagnóstico de motivo_editorial vazio; unidades institucionais
+no órgão/setor (PC/PM/PTC) e profissionais no singular/plural, com regressões.
+Fontes institucionais verificadas nos sites oficiais PMESP, PCSP e Polícia Científica.
+Rodada atual: container ssp-modelo-real; SMTP simulado; preview ainda pendente.
+Ao retomar, verificar processo existente antes de iniciar outro. Não enviar e-mail.
+
+- Histórico localizado; continuação solicitada pelo usuário.
+- Suíte original: 48 testes passaram novamente.
+- Docker SSP religado após reinício: três serviços healthy; login/rotas/Origin/logout aprovados.
+- Teste real retomou os 29 caches e completou a chamada 30 (parte 16/16).
+- Detectada nova falha: consolidação do ato extenso excedia orçamento comum.
+- Correção local: orçamento de 128.000 caracteres somente para ato consolidado
+  em lote individual; segmentação e lotes comuns continuam em 48.000.
+  Todos os trechos e validações factuais preservados; teto especial ainda bloqueia.
+- Suíte atual: 52 testes passaram, incluindo preservação/bloqueio do consolidado,
+  diagnóstico de trechos não literais e erros editoriais de múltiplos IDs.
+- Rodada das 09:35 chegou à chamada 52; falhou em dois trechos reescritos da
+  sessão legislativa, sem captura/envio. Diagnóstico da correção foi melhorado,
+  sem afrouxar exigência literal e sem alterar prompt base dos segmentos.
+- Rodada das 09:53 concluiu todos os segmentos (54 chamadas contando cache/correções),
+  mas primeiro lote editorial falhou em evidências reescritas (55/56).
+- Prompt editorial reforçado: evidência contínua sem elipses, IDs exatos,
+  números com grafia literal, siglas empresariais sem vínculo presumido com SSP,
+  discursos com atribuição ao orador; excluídos com campos mínimos pertinentes.
+- Rodadas 10:02/10:10 bloquearam primeiro lote editorial: editoria null,
+  evidências reescritas, impacto extenso e erro de cópia de ID. Sem envio.
+- Integrado esquema JSON no SDK existente apenas para lotes editoriais: IDs
+  permitidos por lote, campos obrigatórios, enums e quantidade exata de itens.
+  Validação factual/cobertura continua obrigatória; cache distingue esquema.
+- Suíte com integração do esquema: 52 testes passaram; conversão do esquema
+  completo pelo SDK real também passou, offline e sem credenciais.
+- API rejeitou cardinalidade fixa no esquema; removida só essa restrição no SDK.
+  Quantidade e unicidade continuam verificadas em código. API aceitou esquema.
+- Lotes editoriais reduzidos de 8 para 4; temperatura 0 só nessa etapa.
+  Primeiro lote real passou, inclusive exclusão correta de sigla empresarial.
+- Segundo lote bloqueou por números fora da evidência. Reparo agora recebe
+  a resposta rejeitada integral (antes só recebia o erro), com teto adicional
+  de 16.000 caracteres e ainda apenas uma tentativa de correção.
+- Suíte do reparo: 53 testes passaram. Rodada iniciada às 10:30 no container
+  ssp-modelo-real, sem SMTP real. Logs passam a mostrar lotes/total validados.
+- Captura de candidatos/analises e auditar_relatorio_real.py adicionados ao teste.
+- SMTP continua simulado, ZERO E-MAILS ENVIADOS. Relatório completo ainda pendente.
+- Imagem do dashboard ainda precisa ser reconstruída ao concluir os ajustes.
+
+ATUALIZAÇÃO DO MECANISMO EDITORIAL (16/11, APÓS 10:40)
+- Rodadas anteriores bloquearam ao reescrever evidência e escolher faixas sem
+  números/processos do resumo. Ainda NÃO há preview completo aprovado.
+- Agora a IA escolhe fonte_inicio/fonte_fim entre trechos numerados. O código
+  copia a faixa EXATA da publicação original e mantém o contrato final evidencia.
+- Fontes são repartidas sem truncamento; atos consolidados mantêm offsets da
+  fonte original, sem tratar junções artificiais como citações literais.
+- IDs/cobertura, números, processo, estágio e contagens continuam validados.
+- Comparação de tokens numéricos ignora caixa (189/Rua = 189/RUA), sem alterar
+  dígitos; sigla SSP empresarial não basta para atribuir vínculo institucional.
+- Prompt e esquema de resposta atualizados; sem troca de modelo, coleta ou SMTP.
+- 59 testes aprovados, incluindo reconstrução literal, referência inexistente,
+  número fora da faixa selecionada e bloqueio SMTP. SDK aceitou esquema offline.
+- Nova rodada real iniciada com esse mecanismo. Aguardar os 270 candidatos,
+  auditar_relatorio_real.py, revisão visual/editorial, rebuild e login final.
+
+SSP — ESTADO PARA RETOMADA APÓS REINÍCIO (HISTÓRICO DE 13/11)
+Atualização final antes do reinício: 13/11/2026, 18:39 (America/Sao_Paulo).
+Status: TESTE INTERROMPIDO PARA REINÍCIO SOLICITADO PELO USUÁRIO.
+PODE REINICIAR. O container temporário de teste foi encerrado e removido.
+Não considerar a homologação completa: análise Gemini e relatório final pendentes.
+
+RESUMO ATUAL (PREVALECE SOBRE O HISTÓRICO ABAIXO)
+- Downloads reais corrigidos e aprovados: oito PDFs íntegros, quatro alvos SSP.
+- Extração real: 2.608 publicações; 270 selecionadas para análise.
+- Suíte final desta versão: 48 testes passaram; git diff --check sem erro.
+- Build atualizado aplicado; dashboard/frontend/postgres ficaram healthy.
+- Login, proteção de rotas, senha inválida, sessão, Origin e logout verificados
+  novamente após aplicar imagem. URL mantida em http://localhost:8084.
+- Único destinatário SSP conferido: rui.lima@fsbholding.com.br (lista 1).
+- NENHUM E-MAIL ENVIADO PELO AGENTE. SMTP foi substituído por captura local.
+- Último teste Gemini interrompido a pedido de reinício: 29 respostas reais
+  preservadas em tests/evidencias/20261113/cache-modelo/.
+- modelo-29.json: terceiro ato extenso, parte 15 de 16. A chamada 30, referente
+  à parte 16, estava em andamento ao parar o container e não foi salva.
+- Primeiro ato (3 partes) e segundo (10 partes) já consolidados. No terceiro,
+  houve uma correção de metadados de parte, aceita na tentativa seguinte.
+- Ainda faltam concluir segmentação dos demais atos, analisar TODOS os lotes
+  editoriais, validar/renderizar relatório completo e revisar prévia real.
+- preview.eml ainda NÃO existe. Não afirmar que relatório/e-mail foi concluído.
+- Retomar usando o comando 2 abaixo. Ele aproveita respostas já salvas para
+  prompts idênticos e fixa a data de teste pelo nome da pasta (20261113).
+
+CONTEXTO E LIMITES
+- Repositório: C:\Users\User\Documents\dev\FSB\prompta-prefeitura
+- Especificação: automation_server/dev/espec-ssp.md.
+- Módulo: automation_server/automations/ssp_sp/.
+- URL padrão obrigatória: http://localhost:8084 (login em /login).
+- AUTOMATION_PUBLIC_ORIGIN está em automation_server/.env.
+- Não trocar URL/porta, remover login, apagar banco ou mexer em outros projetos.
+- O usuário originalmente proibiu envio de e-mails pelo agente. Diante do pedido
+  mais recente de teste real, foi perguntado se autoriza um único envio para
+  rui.lima@fsbholding.com.br; ainda não houve resposta explícita a essa pergunta.
+  Até essa autorização, SMTP continua bloqueado nos testes. Não interpretar
+  reinício/continuação como permissão de enviar. Usuário pode executar manualmente.
+- Destinatário cadastrado SSP verificado: lista 1 apenas rui.lima@fsbholding.com.br;
+  lista 2 vazia. Conferir novamente antes de eventual teste com envio autorizado.
+- Não há commits desta implementação. Existem mudanças anteriores do próprio
+  trabalho; não descartá-las nem sobrescrever .env ou credenciais existentes.
+
+IMPLEMENTAÇÃO ORIGINAL JÁ REALIZADA
+- SSP estava ausente no checkout development. Recuperados os cinco arquivos
+  originais da origin/main, commit ffbd0358de6a271ae3b437acc268ad539492090f.
+- relatorio_ssp.py: candidatos/IDs estáveis, proveniência/páginas, lotes completos,
+  segmentação de atos extensos, JSON validado, contagem/agregação determinística,
+  renderização HTML + texto e links PDF com página como fallback.
+- config_relatorio_ssp.json e prompt_ssp.txt: contrato editorial da especificação.
+- CSV intermediário conserva cinco colunas. Metadados ficam em df.attrs.
+- Captura/regras, gemini-2.5-flash, assunto/fuso e mecanismo SMTP preservados.
+- Implementação concentrada em automations/ssp_sp; não alterar arquivos
+  compartilhados da aplicação para corrigir apenas este fluxo.
+
+AMBIENTE LOCAL E AUTENTICAÇÃO
+- Compose: automation_server/automations/ssp_sp/local/compose.yml.
+- Projeto: prompta-ssp-local. Serviços dashboard, frontend e postgres.
+- Dashboard 127.0.0.1:8010; frontend 127.0.0.1:8084. Sem serviço scheduler.
+- Rede explícita 10.253.84.0/24 porque os pools automáticos Docker se esgotaram.
+  Não apagar redes/containers de outros projetos para liberar endereços.
+- Banco/logs/runtime em volumes nomeados. Não usar down -v.
+- local/prepare_base.py materializa app/core/templates/static ORIGINAIS da main
+  em local/.base/ (ignorado). Docker sobrepõe essa base ao checkout development
+  para manter autenticação, permissões e catálogo originais.
+- local/app.py só substitui startup do scheduler; SSP cadastrado desabilitado.
+- local/assets.py versiona URL do CSS por hash e controla cache, corrigindo
+  login visualmente quebrado por CSS antigo. Não substituir página de login.
+- Credenciais bootstrap já existentes em local/.auth.env (ignorado); não gerar
+  nova senha. Este documento não contém segredos.
+- local/verificar_login.py testa autenticação/rotas/Origin sem disparar jobs.
+- Há outros containers chamados diarios-local-* no computador, alheios ao SSP.
+
+FALHAS REAIS RELATADAS E CORREÇÕES
+1. 404 em Legislativo / Tribunal de Contas:
+   consultar_url_edicao tolera 404/URL ausente somente para seção fora dos quatro
+   cadernos SSP. Erros nos alvos e demais erros HTTP continuam bloqueando envio.
+   Falhas técnicas agora encerram main com exit 1, não sucesso aparente exit 0.
+2. IncompleteRead/timeout nos quatro PDFs grandes em execução de 19:32 UTC:
+   sonda real comprovou que endpoint ignora Range: devolveu HTTP 200 e PDF inteiro
+   para bytes=0-65535 e bytes=1048576-1114111 do PDF Pessoal.
+   Novo downloads.py: um arquivo por vez (MAX_WORKERS=1), seis tentativas,
+   timeout conexão 20s/leitura 180s, Session própria, fechamento das respostas,
+   arquivo .part, reinício do zero, tamanho/header/EOF/PyMuPDF sem reparos e
+   publicação por os.replace apenas após validação. Falha bloqueia relatório.
+3. Teste com Gemini REAL revelou JSON envolvido em Markdown:
+   GenerativeModel configurado com response_mime_type=application/json.
+4. Teste REAL de ato extenso revelou cópia excessiva de assuntos alheios à SSP,
+   trechos não literais e metadados de parte incorretos (modelo imitava exemplo
+   parte=1,total_partes=2). PROMPT_SEGMENTO foi corrigido: relevância SSP,
+   registros completos pertinentes, substring exata, sem exemplo numérico fixo;
+   erro de validação informa id/parte/total esperados e trecho inválido.
+5. Timeout 504 Gemini observado. Novo gerar tem três tentativas para códigos
+   429/500/502/503/504, timeout 180s e retry=None para impedir retries ocultos
+   do SDK. Imprime progresso. Última execução real ainda não usava todas essas
+   alterações porque já estava em andamento quando elas foram salvas.
+
+EVIDÊNCIAS JÁ OBTIDAS
+- Teste real verificar_pdfs_reais.py 2026-11-13: oito PDFs baixados e íntegros.
+- Quatro alvos: Normativos 13.533.176 bytes/69 páginas; Pessoal 21.909.193/167;
+  Gestão 39.780.708/129; Atos Legislativos e Parlamentares 4.478.932/20.
+- Extração: 2.608 publicações e 2.608 origens; regras selecionam 270 publicações.
+- 48 testes unitários/integração passaram na versão final, inclusive depois
+  do último ajuste de PROMPT_SEGMENTO e mensagem de erro.
+- Testes incluem download interrompido, tamanho errado, HTML, PDF truncado,
+  HTTP 206 indevido, redirect inválido, timeout, JSON/MIME/contagens e falhas IA.
+- Todos os testes automatizados de suíte foram executados em Docker --network none.
+- Nenhum e-mail foi enviado pelo agente durante esses testes.
+- Evidências locais grandes: automations/ssp_sp/tests/evidencias/20261113/.
+  PDFs, resultado.json, extracao.csv, intermediario.csv, modelo-N.json.
+  Pasta ignorada pelo Git E pelo Dockerfile.dockerignore; não incorporá-la à imagem.
+- modelo-N.json é diagnóstico de tentativas; não é relatório aprovado.
+- Imagem dashboard reconstruída e aplicada com todos os ajustes atuais.
+  Containers healthy e teste de login aprovado depois do compose up.
+  Image ID/config: sha256:0dcbdb7390c07d4b2d9acbb4bbb57cf97ee1cd7f59c5b760ae7a1e35c769f7f9.
+
+PONTO EXATO DE PARADA / PRÓXIMO PASSO
+- A execução final iniciou às 18:23 e foi parada às 18:39 para o reinício
+  solicitado pelo usuário. docker stop ssp-modelo-real retornou sucesso;
+  processo encerrado, container temporário removido (--rm). Exit 1 nessa
+  interrupção NÃO representa falha nova de validação.
+- Há 29 respostas preservadas; próxima chamada pendente é parte 16/16 do
+  candidato 421d9679c1ea2eba01481f52cc450584f1ebdb7da5043581b69eacc1277c1bb2.
+  Não pular manualmente para essa parte: o teste reconstitui todas as etapas,
+  reaproveita o cache por hash e valida cada resposta novamente.
+- Rodadas ANTERIORES falharam por JSON em Markdown, timeout 504 e metadados
+  de segmentos inválidos. As respectivas correções já estão no código/imagem.
+- A edição contém 13 atos selecionados acima de 30 mil caracteres (incluindo
+  um de 497 mil). Estimativa de cerca de 50 segmentos antes dos lotes editoriais;
+  a execução completa é demorada. Não reduzir candidatos nem truncar textos.
+- Não afirmar fluxo completo aprovado: download/extrator passaram; IA ainda
+  está em correção/validação. Relatório real completo ainda não foi gerado.
+- Rodar verificar_fluxo_real_sem_envio.py novamente. Ele reaproveita os PDFs
+  reais validados, chama Gemini real e SUBSTITUI SMTP por captura em arquivo.
+  Versão atual adiciona cache por hash do prompt+config somente para o teste;
+  permite retomar respostas reais já recebidas sem repetir chamadas idênticas.
+- Inspecionar erro exato/prompts/respostas, corrigir causas sem afrouxar
+  validação factual, sem truncar candidatos e sem declarar envio falso.
+- Ao concluir: revisar preview.html/txt. Se houver novas mudanças, repetir
+  testes pertinentes e rebuild/up; saúde/login/URL da versão atual já foram
+  verificados. Atualizar ESTE DOCUMENTO com resultado definitivo.
+- E-mail real somente após autorização explícita pendente; jamais enviar a
+  destinatários adicionais. A aplicação continua disponível para teste manual.
+
+COMANDOS (PowerShell, na raiz do repositório)
+1. Suíte isolada:
+docker run --rm --network none --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp:ro" -w /ssp prompta-ssp-local-dashboard:latest -B -m unittest discover -s tests -p "test_*.py"
+2. Teste real IA, SEM envio:
+docker run --rm --name ssp-modelo-real --env-file automation_server/.env --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -u -B tests/verificar_fluxo_real_sem_envio.py tests/evidencias/20261113
+   O teste fixa a data pelo nome YYYYMMDD da pasta de evidências, permitindo
+   retomar a edição 20261113 mesmo após reiniciar em outro dia. Só o teste
+   substitui datetime; aplicação permanece usando a data corrente.
+3. Repetir download real se necessário (sem IA/SMTP):
+docker run --rm --name ssp-download-real --entrypoint python -v "${PWD}/automation_server/automations/ssp_sp:/ssp" -w /ssp prompta-ssp-local-dashboard:latest -u -B tests/verificar_pdfs_reais.py 2026-11-13 tests/evidencias/20261113
+4. Base original (somente se .base ausente):
+python -B automation_server/automations/ssp_sp/local/prepare_base.py
+5. Build/subida (confirmar antes que não existe job manual ativo):
+docker compose -f automation_server/automations/ssp_sp/local/compose.yml up -d --build --wait
+6. Saúde:
+docker compose -f automation_server/automations/ssp_sp/local/compose.yml ps
+7. Login sem executar automação:
+python -B automation_server/automations/ssp_sp/local/verificar_login.py
+
+PEDIDO DO USUÁRIO
+Ao concluir esta execução/análise, registrar o que foi feito e o que falta na
+pasta dev porque ele vai reiniciar a máquina e perder o histórico. Manter este
+arquivo atualizado antes da resposta final. Não encerrar só com uma promessa.

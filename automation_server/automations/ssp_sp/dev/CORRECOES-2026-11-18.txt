@@ -1,0 +1,181 @@
+CORREÇÃO DOS BLOQUEIOS DA EDIÇÃO 18/11/2026
+
+Diagnóstico
+O painel chama o runner existente, que executa o entrypoint SSP em subprocesso.
+Os bloqueios reportados ocorreram dentro da análise/revisão, antes do SMTP.
+Não eram falhas do botão, da fila ou do envio de e-mail. Não foi introduzido Celery.
+Os PDFs já válidos foram reutilizados. A demora principal dos logs é a soma das
+chamadas Gemini e dos reparos, com até quatro chamadas concorrentes.
+
+Correções locais
+- Comparação numérica reconhece datas coladas a patentes, preposições temporais
+  e horários; preserva texto original, dígitos, limites de identificadores e
+  rejeição de números alterados. CNJ/SEI não aceitam fragmentos como prova.
+- Evidências da revisão são referências ao texto original, recuperadas pelo
+  código. Não exige que o modelo copie citações extensas sem erro.
+- Revisão mantém itens aprovados e reenvia somente pendentes, no máximo três
+  tentativas. Cobertura/IDs são conferidos antes de aproveitar cada resposta.
+  Todos os itens precisam ter decisão válida antes de renderizar/enviar.
+- Reparos usam JSON compacto. O esquema restringe o estágio às opções comprovadas
+  nos candidatos pendentes; o prompt informa também as opções por candidato.
+- Data de celebração comprova contrato firmado. Origem externa e corporação
+  beneficiária são distinguidas. Rotinas excluídas não dependem de metadados de
+  publicação. Curso concluído não vira homologação.
+- Município/data de notificações e registros de convênio só são exigidos nos
+  tipos em que entram na publicação/consolidação. Instrumentos não comprovados
+  de convênios continuam rejeitados, sem total inferido de cidades ou demandas.
+- Identificador literal de ato em nome de anexo permite a extensão .pdf,
+  preservando todos os caracteres do identificador e rejeitando outro número.
+- Prioridade/urgência sem prova não promovem ranking. Resumos, fontes, números,
+  cobertura e contagens continuam validados; falha factual impede o envio.
+
+Validação e rastreabilidade
+176 testes passaram em Docker sem rede após os ajustes acima. Casos positivos
+e negativos em test_numeros_pdf.py, test_referencias_revisao.py e
+test_selecao_editorial.py, além da suíte editorial/integrada existente.
+Corpus real local: dev/desempenho/recuperacao/20261118, com PDFs, candidatos,
+prompts, respostas reais, análises, métricas e artefatos MIME quando concluídos.
+O replay preserva respostas reais somente para o mesmo prompt/modelo/contrato.
+Seu tempo não representa uma análise nova pelo painel.
+
+Autorização posterior do usuário
+O usuário autorizou explicitamente envio real para sua própria caixa durante
+esta correção, substituindo a restrição de simulação da especificação inicial.
+O disparo autorizado usa /runs/execute, a rota existente do botão manual local;
+o cadastro SSP foi conferido: único destinatário rui.lima@fsbholding.com.br.
+nenhuma alteração de destinatários, credenciais, assunto ou mecanismo SMTP.
+dev/verificar_interface.py registra o ID antes de acompanhar /api/runs/{id}.
+Um registro existente impede repetir o disparo por engano.
+
+Situação registrada antes do disparo
+A passagem integral preservada terminou com exit 0: 498 candidatos, 91 incluídos,
+407 excluídos, 59 tópicos, 38 links distintos, HTML/texto/MIME equivalentes.
+Levou 145,969s, com 93 respostas reais reaproveitadas e duas novas chamadas Gemini.
+Esse tempo é de replay para diagnóstico; SMTP foi simulado nessa passagem.
+Seis arquivos de execução foram comparados por SHA-256 com o contêiner: idênticos.
+
+Execução real #13, pela interface
+18/11/2026 15:35:49–15:50:37, duração 888,148s, exit 1, nenhum e-mail enviado.
+85 chamadas Gemini. Downloads: aproximadamente 71s; extração: 24,2s; quatro
+chamadas sequenciais de segmentação: 164,6s. Cache de PDFs tem validade de uma
+hora; estava expirado nessa execução. O restante inclui consultas, lotes e reparos.
+A revisão rejeitou bb6f17..., aviso da Polícia Técnico-Científica cujo cabeçalho
+era genérico e cujo corpo dizia SUPERINTÊNCIA DA POLÍCIA TÉCNICO-CIENTÍFICA.
+Reconhecimento do emissor corrigido, com regressão positiva; suíte 176/176.
+Caso real isolado, incluindo análise e revisão: aprovado em 26,3s, duas chamadas
+novas Gemini. Artefatos em recuperacao/20261118/casos/bb6f17d815d0/.
+
+Reteste real #14
+Disparado em 18/11/2026 às 16:14:30 pela rota /runs/execute, com cadastro conferido
+de um único destinatário: a caixa do usuário. Sem modificação de SMTP ou cadastros.
+Registro em desempenho/recuperacao/20261118/envio-interface-reteste-20261118.json.
+Resultado final ainda deve ser conferido na API e registrado abaixo.
+
+Resultado da #14 e diagnóstico de estrutura
+API confirmou exit 1, email_status falha, duração 1112,268s. Foram aprovados
+56/57 lotes iniciais; a chamada 67 (107092 caracteres) falhou três vezes com
+504 após 180s por tentativa. A revisão e o SMTP não foram alcançados.
+
+Comparação solicitada pelo usuário com os outros diários (somente leitura):
+- governo_sp/exec_diario_govsp.py: contexto + uma geração + guardrails + SMTP.
+- governo_rj/exec_diario_govrj.py: contexto + geração com retry + guardrails + SMTP.
+- prefeitura/exec_diario_pref.py: contagem/redução de contexto + geração com
+  retry + guardrails + SMTP.
+O SSP acrescenta segmentação, análise em lotes, validação por item e revisão
+editorial em novos lotes. Esse volume de chamadas e a dependência de aprovação
+integral explicam a demora e a maior exposição a erros. Corrigir um timeout não
+equivale a demonstrar estabilidade do fluxo ou equivalência com os demais.
+
+Teste em andamento, sem aplicar ao painel ainda
+API REST oficial do mesmo gemini-2.5-flash para entradas acima de 90000
+caracteres, com thinkingBudget 1024. SDK instalado não expõe esse parâmetro.
+Modelo, fonte integral, esquema, destinatário e validadores são preservados.
+182 testes locais passaram, incluindo respostas interrompidas, HTTP 504,
+integração do caminho REST e manutenção da validação antes do SMTP.
+95 hashes de arquivos externos conferidos sem divergências; diff --check limpo.
+Caso real 035efd79bcf3 em execução isolada: só o resultado pode validar a hipótese
+de redução dos timeouts. Nenhum novo disparo integral foi feito nesta etapa.
+
+Resultado isolado e novo disparo #15
+A primeira resposta REST do ato 035efd79bcf3 continha 66 itens com o MESMO ID,
+somando 51091 bytes. Houve dois reparos e rejeição indevida do resumo com PLC,
+pois o validador reconhecia PL, mas não a abreviação PLC. Isso não prova a causa
+interna dos 504 da execução #14, cuja resposta não chegou.
+Correções: cardinalidade minItems=maxItems=1 somente no esquema de candidato
+único (sem enums extensos); PLC aceito como projeto, mantendo o veto a afirmar
+entrada em vigor/sanção não documentada. Regressões positivas/negativas passaram.
+Suíte final: 184 testes, sem rede, OK.
+Reteste isolado: quatro segmentações idênticas em cache, uma geração nova em
+8,1s; total 8,8s, sem reparos, decisão de exclusão. A revisão não fez nova
+consulta porque revisa somente os incluídos. Não é benchmark do fluxo completo.
+
+Painel local atualizado, sem job ativo e sem alterar infraestrutura compartilhada.
+Execução #15 iniciada pela rota /runs/execute em 18/11/2026 17:04:31.
+Registro: desempenho/recuperacao/20261118/envio-interface-orcamento-20261118.json.
+Destinatário único conferido antes do POST. Sem cache de respostas Gemini no
+fluxo real; envio SMTP real autorizado. Resultado ainda pendente nesta anotação.
+
+Resultado #15 e compatibilidade SDK/REST
+A #15 terminou em 17:09:51, duração 319,715s, exit 1, sem envio. Erro introduzido
+no esquema: minItems é aceito em REST, mas o SDK 0.8.5 exige min_items. Os testes
+com mocks não exercitavam essa conversão. Esquema passou a usar nomes protobuf;
+adaptador REST converte somente as cardinalidades de topo para minItems/maxItems.
+Novo teste usa GenerativeModel e _prepare_request reais sem rede, confere o
+protobuf final e reproduz a rejeição do nome antigo como controle negativo.
+186 testes passaram. Chamadas reais após correção: bb6f17..., SDK + revisão,
+26,1s (duas consultas); 035efd..., REST, 7,1s de geração, 7,8s total com somente
+segmentações idênticas reaproveitadas. Nenhum SMTP nesses casos isolados.
+
+Execução #16
+Iniciada em 18/11/2026 17:15:09 pela rota manual do painel. PDFs em cache válido;
+nenhum cache de respostas do modelo no fluxo real. Hashes do código preservados
+em codigo-execucao16.json. Resultado do envio ainda pendente nesta anotação.
+
+Resultado #16 e redução de falsos bloqueios
+Terminou 17:25:22, duração 613,375s, exit 1, sem envio. 49/57 lotes iniciais
+validados antes da interrupção. Candidato 37e1f1c68e0d: fonte às 15:00 HORAS,
+resumo às 15h; falsa ausência de evidência numérica. Comparação agora usa hora
+e minuto completos, aceita grafias equivalentes e rejeita horários divergentes
+mesmo se os dígitos aparecerem como outras quantidades. Preserva atendimento
+24h como duração, sem tratar 24 como hora do relógio. Datas 01/DEZEMBRO/2026
+também são reconhecidas como a mesma data de 01/12/2026, sem mudar o original.
+
+Teste isolado do mesmo candidato passou na análise e revelou bloqueio seguinte
+na revisão: identificador_ato opcional composto sem correspondência completa.
+Esse metadado não aparece no texto e só serve à deduplicação. Se não comprovado,
+agora fica null: não une publicações, não altera IDs/fontes e não autoriza
+números sem prova no resumo. Instrumentos de convênios e contagens mantêm suas
+validações próprias. 190 testes sem rede passaram, com testes negativos de
+hora/minuto/data, deduplicação indevida e número inventado no texto publicado.
+
+CONCLUSÃO VERIFICADA — execução real #17
+POST /runs/execute, mesmo botão manual, sem simulação de SMTP.
+Início: 18/11/2026 17:31:34. Fim: 17:54:25. Duração: 1370,5784s (22min51s).
+API: status success, exit_code 0, email_status sucesso.
+SMTP confirmou envio para o único destinatário cadastrado, rui.lima@fsbholding.com.br.
+57/57 lotes de análise e 12/12 lotes de revisão aprovados antes do envio.
+498 candidatos; fonte selecionada soma 2088364 caracteres.
+93 chamadas lógicas ao Gemini, mais duas tentativas por timeout: 95 requisições.
+O último lote de revisão levou 423,3s contando as tentativas, seguido de um
+reparo de 17,9s. O envio SMTP levou cerca de 4s; não foi o gargalo.
+Etapas aproximadas: coleta/cache + extração 46s; segmentação 2min51s;
+análise inicial 8min11s; revisão 10min59s; finalização/envio 6s.
+Registro completo: desempenho/recuperacao/20261118/envio-interface-horarios-20261118.status.json.
+Painel: http://localhost:8084/runs/17.
+
+O código final de execução foi comparado aos sete hashes de codigo-execucao17.json:
+idêntico à versão que efetivamente enviou. Suíte dessa versão: 190 testes OK.
+Os 95 arquivos externos do baseline não foram alterados por estas correções.
+Não houve commit, push nem implantação em produção nesta continuação.
+
+Limitação de desempenho e teste posterior
+Uma experiência posterior limitou raciocínio na recuperação de timeout e
+cardinalidade da revisão. O documento 904f48... respondeu rapidamente, mas
+uma fixture literal de inclusão para exercitar a revisão não passou no vínculo
+editorial. Essa experiência NÃO foi mantida no código final nem aplicada ao
+painel. Scripts/artefatos de diagnóstico preservam o registro do teste.
+O teste ponta a ponta acima comprova envio desta edição, não estabilidade em
+todas as edições nem desempenho satisfatório. O fluxo SSP continua muito mais
+custoso que Governo SP/RJ e Prefeitura, que fazem uma geração de boletim com
+retries de API. Simplificar as duas etapas editoriais exigiria validar novamente
+as regras de cobertura, seleção e contagens; isso não foi apresentado como feito.

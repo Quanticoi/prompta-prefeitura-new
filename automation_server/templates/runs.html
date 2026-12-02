@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card section-header-card" style="margin-bottom:20px;">
+  <div>
+    <h2 class="section-title">Disparo Manual</h2>
+    <p class="section-subtitle">Execute uma automacao imediatamente ou gerencie o historico.</p>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">
+    <form method="post" action="/runs/clear" class="inline-form"
+      onsubmit="return confirm('Deseja apagar todo o historico de execucoes? Essa acao nao pode ser desfeita.');">
+      <button type="submit" class="warn">Limpar Historico</button>
+    </form>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+  <form method="post" action="/runs/execute" class="inline-form" data-run-submit>
+    <select name="job_id" required>
+      <option value="">Selecione uma automacao...</option>
+      {% for job in jobs %}
+      <option value="{{ job.job_id }}">{{ job.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" data-submit-label>
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Executar Agora
+    </button>
+  </form>
+</div>
+
+<table class="table-modern">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Automacao</th>
+      <th>Trigger</th>
+      <th>Status</th>
+      <th>Email</th>
+      <th>Exit</th>
+      <th>Inicio</th>
+      <th>Fim</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for run in runs %}
+    <tr>
+      <td><a href="/runs/{{ run.id }}">#{{ run.id }}</a></td>
+      <td style="font-weight:600;">{{ run.job_id }}</td>
+      <td><span class="chip neutral">{{ run.trigger_type }}</span></td>
+      <td>
+        <span class="chip {{ 'ok' if run.status == 'success' else 'bad' if run.status == 'failed' else 'running' }}">
+          {{ 'Sucesso' if run.status == 'success' else 'Falha' if run.status == 'failed' else run.status }}
+        </span>
+      </td>
+      <td>
+        <span class="chip {{ 'ok' if run.email_status == 'sucesso' else 'bad' if run.email_status == 'falha' else 'neutral' }}">
+          {{ run.email_status or '-' }}
+        </span>
+      </td>
+      <td style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ run.exit_code if run.exit_code is not none else '-' }}</td>
+      <td style="white-space:nowrap; color:var(--ink-soft);">{{ run.started_at_fmt }}</td>
+      <td style="white-space:nowrap; color:var(--ink-soft);">{{ run.ended_at_fmt }}</td>
+      <td>
+        <form method="post" action="/runs/delete" class="inline-form"
+          onsubmit="return confirm('Apagar execucao #{{ run.id }}?');">
+          <input type="hidden" name="run_id" value="{{ run.id }}" />
+          <button type="submit" class="warn" style="min-width:0; padding:5px 10px; font-size:12px;">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+  document.querySelectorAll('[data-run-submit]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      var button = form.querySelector('[data-submit-label]');
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Iniciando...';
+      }
+    });
+  });
+</script>
+{% endblock %}
